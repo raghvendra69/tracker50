@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raghvendra — 50-Day Transformation OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050508;
+    --surface: #0d0d14;
+    --surface2: #13131e;
+    --border: rgba(255,255,255,0.06);
+    --border2: rgba(255,255,255,0.1);
+    --accent: #c8ff00;
+    --accent2: #00e5ff;
+    --accent3: #ff6b35;
+    --accent4: #a855f7;
+    --text: #e8e8f0;
+    --muted: #6b6b85;
+    --glow: 0 0 30px rgba(200,255,0,0.15);
+    --glow2: 0 0 30px rgba(0,229,255,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,5,8,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(200,255,0,0.5);
+  }
+  .logo span { color: var(--text); }
+  .header-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.6;
+  }
+  .status-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s infinite;
+    margin-right: 6px;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .nav {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 0.9rem 1.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .section { display: none; padding: 2rem; max-width: 1200px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0d0d14 0%, #0a0a18 50%, #0d0d10 100%);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 3rem 2.5rem;
+    margin-bottom: 2rem;
+  }
+  .hero::before {
+    content: 'RAGHVENDRA';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 7rem;
+    color: rgba(200,255,0,0.03);
+    letter-spacing: 0.1em;
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 .hl { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+  .stat-row {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat {
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.2rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card:hover::after { opacity: 0.5; }
+
+  .card-accent { border-color: rgba(200,255,0,0.2); }
+  .card-accent2 { border-color: rgba(0,229,255,0.2); }
+  .card-accent3 { border-color: rgba(255,107,53,0.2); }
+  .card-accent4 { border-color: rgba(168,85,247,0.2); }
+
+  .card-icon { font-size: 1.4rem; margin-bottom: 0.8rem; }
+  .card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+  .card-body { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  .sec-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+  .sec-title .hl { color: var(--accent); }
+  .sec-sub { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.8rem; }
+
+  .phase-block { display: grid; grid-template-columns: 120px 1fr; gap: 0; margin-bottom: 1rem; }
+  .phase-num {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+  }
+  .phase-num .label { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); text-transform: uppercase; }
+  .phase-num .days { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--accent); line-height: 1; }
+  .phase-content { background: var(--surface); border: 1px solid var(--border); border-radius: 0 10px 10px 0; padding: 1.2rem 1.5rem; }
+  .phase-content h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .phase-content ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .phase-content ul li { font-family: 'DM Mono', monospace; font-size: 0.65rem; background: var(--surface2); border: 1px solid var(--border); padding: 0.25rem 0.6rem; border-radius: 4px; color: var(--muted); }
+
+  .time-row { display: grid; grid-template-columns: 110px 1fr; gap: 0; border-bottom: 1px solid var(--border); }
+  .time-row:last-child { border-bottom: none; }
+  .time-cell { padding: 0.8rem 1rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent); border-right: 1px solid var(--border); display: flex; align-items: center; }
+  .time-label { padding: 0.8rem 1.2rem; font-size: 0.82rem; }
+  .time-label strong { color: var(--text); font-weight: 600; }
+  .time-label p { color: var(--muted); font-size: 0.72rem; margin-top: 0.1rem; }
+  .time-badge { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.58rem; padding: 0.15rem 0.5rem; border-radius: 3px; margin-right: 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .badge-fitness { background: rgba(200,255,0,0.1); color: var(--accent); border: 1px solid rgba(200,255,0,0.2); }
+  .badge-study { background: rgba(0,229,255,0.1); color: var(--accent2); border: 1px solid rgba(0,229,255,0.2); }
+  .badge-work { background: rgba(168,85,247,0.1); color: var(--accent4); border: 1px solid rgba(168,85,247,0.2); }
+  .badge-recovery { background: rgba(255,107,53,0.1); color: var(--accent3); border: 1px solid rgba(255,107,53,0.2); }
+  .badge-routine { background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid var(--border); }
+
+  .progress-item { margin-bottom: 1.2rem; }
+  .progress-header { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.8rem; }
+  .progress-label { font-weight: 600; }
+  .progress-pct { font-family: 'DM Mono', monospace; color: var(--muted); font-size: 0.72rem; }
+  .progress-bar { height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 2px; background: var(--accent); width: 0; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  .progress-fill.cyan { background: var(--accent2); }
+  .progress-fill.orange { background: var(--accent3); }
+  .progress-fill.purple { background: var(--accent4); }
+
+  /* DAILY PROGRESS */
+  .daily-progress-wrap {
+    background: var(--surface);
+    border: 1px solid rgba(200,255,0,0.2);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .daily-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+  }
+  .daily-progress-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+  .daily-progress-pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .daily-bar { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+  .daily-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), #a8ff00); transition: width 0.8s cubic-bezier(0.16,1,0.3,1); }
+  .daily-tasks-count { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--muted); margin-top: 0.4rem; }
+
+  .habit-grid { display: grid; grid-template-columns: 180px repeat(7, 1fr); gap: 4px; font-family: 'DM Mono', monospace; font-size: 0.65rem; }
+  .habit-header { color: var(--muted); padding: 0.4rem; text-align: center; font-size: 0.6rem; text-transform: uppercase; }
+  .habit-name { color: var(--text); padding: 0.5rem 0.4rem; display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; }
+  .habit-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .habit-cell { width: 100%; aspect-ratio: 1; background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; min-height: 32px; }
+  .habit-cell:hover { border-color: var(--border2); }
+  .habit-cell.done { background: var(--accent); border-color: var(--accent); }
+  .habit-cell.done::after { content: '✓'; color: #000; font-size: 0.65rem; font-weight: 700; }
+  .habit-cell.done.cyan { background: var(--accent2); border-color: var(--accent2); }
+  .habit-cell.done.orange { background: var(--accent3); border-color: var(--accent3); }
+  .habit-cell.done.purple { background: var(--accent4); border-color: var(--accent4); }
+
+  .rule-block { display: flex; gap: 1.2rem; align-items: flex-start; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; margin-bottom: 0.8rem; }
+  .rule-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--accent); flex-shrink: 0; width: 28px; line-height: 1; }
+  .rule-text strong { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .rule-text p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+  .expand-block { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 0.8rem; }
+  .expand-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; background: var(--surface); cursor: pointer; transition: background 0.2s; user-select: none; }
+  .expand-header:hover { background: var(--surface2); }
+  .expand-header h4 { font-size: 0.9rem; font-weight: 700; }
+  .expand-icon { font-family: 'DM Mono', monospace; color: var(--accent); font-size: 1rem; transition: transform 0.25s; line-height: 1; }
+  .expand-icon.open { transform: rotate(45deg); }
+  .expand-body { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+  .expand-body.open { max-height: 2000px; }
+  .expand-inner { padding: 1.2rem; font-size: 0.82rem; color: var(--muted); line-height: 1.8; border-top: 1px solid var(--border); background: var(--bg); }
+  .expand-inner ul { list-style: none; padding: 0; }
+  .expand-inner ul li { padding: 0.3rem 0; padding-left: 1.2rem; position: relative; }
+  .expand-inner ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem; }
+  .expand-inner ul li.cyan::before { color: var(--accent2); }
+  .expand-inner ul li.orange::before { color: var(--accent3); }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .data-table th { font-family: 'DM Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); text-align: left; }
+  .data-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); color: var(--text); line-height: 1.5; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .data-table td:first-child { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--accent); }
+
+  .checklist-item { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-box { width: 18px; height: 18px; border: 1.5px solid var(--border2); border-radius: 3px; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+  .checklist-item.checked .check-box { background: var(--accent); border-color: var(--accent); }
+  .checklist-item.checked .check-box::after { content: '✓'; color: #000; font-size: 0.6rem; font-weight: 800; }
+  .checklist-item.checked .check-text { text-decoration: line-through; color: var(--muted); }
+  .check-text { font-size: 0.82rem; line-height: 1.5; }
+
+  .tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.6rem; padding: 0.2rem 0.5rem; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .tag-green { background: rgba(200,255,0,0.1); color: var(--accent); border: 1px solid rgba(200,255,0,0.2); }
+  .tag-cyan { background: rgba(0,229,255,0.1); color: var(--accent2); border: 1px solid rgba(0,229,255,0.2); }
+  .tag-orange { background: rgba(255,107,53,0.1); color: var(--accent3); border: 1px solid rgba(255,107,53,0.2); }
+  .tag-purple { background: rgba(168,85,247,0.1); color: var(--accent4); border: 1px solid rgba(168,85,247,0.2); }
+
+  .week-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .week-tab { font-family: 'DM Mono', monospace; font-size: 0.65rem; padding: 0.35rem 0.8rem; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; color: var(--muted); transition: all 0.15s; text-transform: uppercase; }
+  .week-tab:hover, .week-tab.active { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; }
+
+  .milestone { display: flex; gap: 1.2rem; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.8rem; align-items: center; transition: border-color 0.2s; }
+  .milestone:hover { border-color: var(--border2); }
+  .m-day { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--accent); line-height: 1; min-width: 60px; text-align: center; }
+  .m-sep { width: 1px; background: var(--border); align-self: stretch; }
+  .m-content h4 { font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .m-content p { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+
+  .run-week { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 0.8rem; }
+  .run-week-header { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1.2rem; background: var(--surface2); border-bottom: 1px solid var(--border); }
+  .run-week-header h4 { font-family: 'DM Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--accent); }
+  .run-week-header span { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); }
+  .run-days { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .run-day { padding: 0.8rem 0.5rem; text-align: center; border-right: 1px solid var(--border); font-size: 0.72rem; }
+  .run-day:last-child { border-right: none; }
+  .run-day .day-name { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: var(--muted); text-transform: uppercase; margin-bottom: 0.3rem; }
+  .run-day .run-dist { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; line-height: 1; }
+  .run-day .run-dist.rest { color: var(--muted); font-size: 0.65rem; font-family: 'DM Mono', monospace; }
+  .run-day .run-type { font-family: 'DM Mono', monospace; font-size: 0.55rem; color: var(--muted); margin-top: 0.2rem; }
+
+  .glow-line { height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.3; margin: 2rem 0; }
+
+  .callout { background: linear-gradient(135deg, rgba(200,255,0,0.05), rgba(200,255,0,0.02)); border: 1px solid rgba(200,255,0,0.15); border-radius: 10px; padding: 1.2rem 1.5rem; margin: 1.5rem 0; font-size: 0.85rem; line-height: 1.7; }
+  .callout.cyan { background: linear-gradient(135deg, rgba(0,229,255,0.05), rgba(0,229,255,0.02)); border-color: rgba(0,229,255,0.15); }
+  .callout.orange { background: linear-gradient(135deg, rgba(255,107,53,0.05), rgba(255,107,53,0.02)); border-color: rgba(255,107,53,0.15); }
+  .callout-title { font-family: 'DM Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.5rem; }
+  .callout.cyan .callout-title { color: var(--accent2); }
+  .callout.orange .callout-title { color: var(--accent3); }
+
+  .sec-divider { margin: 2rem 0; }
+
+  .final-card { background: linear-gradient(135deg, #0d140a 0%, #0a1014 50%, #0e0a14 100%); border: 1px solid rgba(200,255,0,0.2); border-radius: 16px; padding: 2.5rem; text-align: center; }
+  .final-card h2 { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; letter-spacing: 0.1em; color: var(--accent); text-shadow: 0 0 40px rgba(200,255,0,0.3); margin-bottom: 1rem; }
+
+  @media (max-width: 640px) {
+    .phase-block { grid-template-columns: 80px 1fr; }
+    .habit-grid { grid-template-columns: 120px repeat(7, 1fr); }
+    .run-days { grid-template-columns: repeat(7, 1fr); }
+    .section { padding: 1.2rem; }
+    .hero { padding: 2rem 1.5rem; }
+    .hero::before { display: none; }
+  }
+
+  .tracker-row { display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.6rem; }
+  .tracker-icon { font-size: 1rem; width: 28px; text-align: center; }
+  .tracker-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); min-width: 80px; text-transform: uppercase; }
+  .tracker-dots { display: flex; gap: 4px; }
+  .tracker-dot { width: 22px; height: 22px; border-radius: 4px; background: var(--surface2); border: 1px solid var(--border); cursor: pointer; transition: all 0.15s; }
+  .tracker-dot.filled.water { background: var(--accent2); border-color: var(--accent2); }
+  .tracker-dot.filled.sleep { background: var(--accent4); border-color: var(--accent4); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  .streak-box { display: flex; align-items: center; gap: 1rem; background: var(--surface); border: 1px solid rgba(200,255,0,0.15); border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 1.5rem; }
+  .streak-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: var(--accent); line-height: 1; text-shadow: 0 0 20px rgba(200,255,0,0.4); }
+  .streak-label { font-size: 0.75rem; color: var(--muted); }
+  .streak-label strong { display: block; color: var(--text); font-size: 0.9rem; margin-bottom: 0.2rem; }
+
+  .skin-step { display: flex; align-items: flex-start; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
+  .skin-step:last-child { border-bottom: none; }
+  .skin-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .skin-text strong { font-size: 0.85rem; display: block; margin-bottom: 0.2rem; }
+  .skin-text p { font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">RAGHVENDRA <span>OS</span></div>
+  <div class="header-meta">
+    <div><span class="status-dot"></span>SYSTEM ONLINE</div>
+    <div>50-DAY TRANSFORMATION · AGE 16</div>
+  </div>
+</header>
+
+<nav class="nav" id="mainNav">
+  <button class="nav-btn active" onclick="showSection('dashboard')">⬡ Dashboard</button>
+  <button class="nav-btn" onclick="showSection('plan')">◈ Master Plan</button>
+  <button class="nav-btn" onclick="showSection('timetable')">◷ Timetable</button>
+  <button class="nav-btn" onclick="showSection('academics')">⊕ Academics</button>
+  <button class="nav-btn" onclick="showSection('sat')">◆ SAT</button>
+  <button class="nav-btn" onclick="showSection('italian')">❖ Italian</button>
+  <button class="nav-btn" onclick="showSection('fitness')">▲ Fitness</button>
+  <button class="nav-btn" onclick="showSection('physique')">◉ Physique</button>
+  <button class="nav-btn" onclick="showSection('glowup')">✦ Glow Up</button>
+  <button class="nav-btn" onclick="showSection('startup')">⊞ Startup</button>
+  <button class="nav-btn" onclick="showSection('discipline')">⬟ Discipline</button>
+  <button class="nav-btn" onclick="showSection('trackers')">▣ Trackers</button>
+  <button class="nav-btn" onclick="showSection('rules')">⬡ Rules</button>
+</nav>
+
+<!-- ═══════════════════════════════════════ DASHBOARD ═══════════════════════════════════════ -->
+<section class="section active" id="dashboard">
+  <div class="hero">
+    <div class="hero-tag">⬡ Raghvendra Operating System — Initialized</div>
+    <h1>50 DAYS TO<br><span class="hl">BUILD THE SELF</span><br>YOU RESPECT</h1>
+    <p>Not a productivity hack. Not a motivation poster. A complete operating system for one of the most important 50 days of your life — engineered for an ambitious 16-year-old with aerospace, academia, and athleticism as his north star.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-num">50</div><div class="stat-label">Day Blueprint</div></div>
+      <div class="stat"><div class="stat-num">10</div><div class="stat-label">Systems Active</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Phase Progression</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Compounding ROI</div></div>
+    </div>
+  </div>
+
+  <!-- DAILY PROGRESS BAR -->
+  <div class="daily-progress-wrap">
+    <div class="daily-progress-header">
+      <div>
+        <div class="daily-progress-title">⬡ Today's Progress — Day <span id="todayDayLabel">1</span></div>
+        <div class="daily-tasks-count" id="dailyTasksCount">0 / 0 tasks completed</div>
+      </div>
+      <div class="daily-progress-pct" id="dailyProgressPct">0%</div>
+    </div>
+    <div class="daily-bar"><div class="daily-bar-fill" id="dailyBarFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="grid-4" style="margin-bottom:1.5rem">
+    <div class="card card-accent">
+      <div class="card-icon">🎓</div>
+      <div class="card-title">CBSE + SAT</div>
+      <div class="card-body">PCM + CS boards mastery. 1500+ SAT target. Active recall & spaced rep systems.</div>
+    </div>
+    <div class="card card-accent2">
+      <div class="card-icon">🇮🇹</div>
+      <div class="card-title">Italian B1</div>
+      <div class="card-body">50-day roadmap to B1 proficiency. Immersion + structured grammar + daily speaking.</div>
+    </div>
+    <div class="card card-accent3">
+      <div class="card-icon">🏃</div>
+      <div class="card-title">Marathon Endurance</div>
+      <div class="card-body">Progressive 50-day running plan. Base building → intervals → long run readiness.</div>
+    </div>
+    <div class="card card-accent4">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">Startup Engine</div>
+      <div class="card-body">Client work, web dev, AI automation. Scheduled deep work. Revenue-focused weeks.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="sec-title">SYSTEM <span class="hl">STATUS</span></div>
+      <div class="sec-sub">PROGRESS OVERVIEW — MANUALLY UPDATE WEEKLY</div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-label">CBSE Revision Coverage</span><span class="progress-pct" id="p1pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="p1" data-target="0"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-label">SAT Practice Tests Done</span><span class="progress-pct" id="p2pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill cyan" id="p2" data-target="0"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-label">Italian Vocabulary (B1 ~1500 words)</span><span class="progress-pct" id="p3pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill purple" id="p3" data-target="0"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-label">Running Base (Week target km)</span><span class="progress-pct" id="p4pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill orange" id="p4" data-target="0"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span class="progress-label">Startup Tasks Completed</span><span class="progress-pct" id="p5pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="p5" data-target="0"></div></div>
+      </div>
+      <p style="font-size:0.7rem;color:var(--muted);margin-top:0.8rem;font-family:'DM Mono',monospace">Click any bar to update progress ↑</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.8rem">
+        <button onclick="updateProgress('p1','p1pct',prompt('CBSE % (0-100):'))" class="tag tag-green" style="cursor:pointer;padding:0.3rem 0.7rem">Update CBSE</button>
+        <button onclick="updateProgress('p2','p2pct',prompt('SAT tests % (0-100):'))" class="tag tag-cyan" style="cursor:pointer;padding:0.3rem 0.7rem">Update SAT</button>
+        <button onclick="updateProgress('p3','p3pct',prompt('Italian % (0-100):'))" class="tag tag-purple" style="cursor:pointer;padding:0.3rem 0.7rem">Update Italian</button>
+        <button onclick="updateProgress('p4','p4pct',prompt('Running % (0-100):'))" class="tag tag-orange" style="cursor:pointer;padding:0.3rem 0.7rem">Update Running</button>
+        <button onclick="updateProgress('p5','p5pct',prompt('Startup % (0-100):'))" class="tag tag-green" style="cursor:pointer;padding:0.3rem 0.7rem">Update Startup</button>
+      </div>
+    </div>
+    <div>
+      <div class="sec-title">DAY <span class="hl">COUNTER</span></div>
+      <div class="sec-sub">TRACK YOUR JOURNEY</div>
+      <div class="streak-box">
+        <div class="streak-num" id="dayCount">1</div>
+        <div>
+          <strong style="font-size:1rem">Day of 50</strong>
+          <div class="streak-label" style="margin-top:0.3rem">Keep going. The compound effect is real.<br>Each day you work is a vote for who you become.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.8rem;margin-bottom:1rem">
+        <button onclick="changeDay(-1)" style="flex:1;padding:0.6rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;font-family:'DM Mono',monospace;font-size:0.7rem">← PREV DAY</button>
+        <button onclick="advanceDay()" style="flex:1;padding:0.6rem;background:var(--accent);border:none;border-radius:6px;color:#000;cursor:pointer;font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:700">COMPLETE DAY →</button>
+      </div>
+      <div class="callout">
+        <div class="callout-title">⬡ Daily Prime Directive</div>
+        Complete your non-negotiables before 3 PM. Run. Study. One Italian lesson. If everything else collapses, these three hold.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ MASTER PLAN ═══════════════════════════════════════ -->
+<section class="section" id="plan">
+  <div class="sec-title">50-DAY <span class="hl">MASTER PLAN</span></div>
+  <div class="sec-sub">PHASE-WISE PROGRESSION BLUEPRINT</div>
+
+  <div class="callout">
+    <div class="callout-title">⬡ The Architecture Logic</div>
+    50 days are split into 4 phases. Each phase builds on the last. Phase 1 is about systems installation — don't optimize, just execute the routine consistently. The habit stack compounds from Phase 2 onwards. By Phase 4, you should be running on identity, not willpower.
+  </div>
+
+  <div style="margin-bottom:2rem">
+    <div class="phase-block">
+      <div class="phase-num"><div class="label">Phase 1</div><div class="days">D1–12</div></div>
+      <div class="phase-content">
+        <h3>🔩 INSTALLATION — Build the Machine</h3>
+        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.8rem;line-height:1.6">Install every system at low intensity. Your body and mind need to adapt to the new load before you push hard. Running base starts at 3-4 km. Study blocks at 90 min. No heroics — consistency over intensity.</p>
+        <ul>
+          <li>Morning routine locked in by Day 3</li>
+          <li>CBSE Chapter 1 of each subject begun</li>
+          <li>SAT diagnostic test done (Day 1)</li>
+          <li>Italian: A1 basics review, 200 new words</li>
+          <li>Running: 3-4 km easy pace daily</li>
+          <li>Startup: audit clients, set sprint goals</li>
+          <li>Sleep schedule fixed: 10:30 PM – 6:00 AM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-num" style="border-left-color:var(--accent2)"><div class="label">Phase 2</div><div class="days" style="color:var(--accent2)">D13–25</div></div>
+      <div class="phase-content" style="border-color:rgba(0,229,255,0.15)">
+        <h3>📈 ACCELERATION — Push the Standards</h3>
+        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.8rem;line-height:1.6">Intensity ramps up. Study blocks to 2–2.5 hrs. Running hits 6-8 km. SAT section drills begin. Italian A2 complete, B1 vocabulary loading. First mock tests across all subjects.</p>
+        <ul>
+          <li>CBSE: 2 subjects fully revised</li>
+          <li>SAT: 1 full mock + error log system running</li>
+          <li>Italian: 500 total words, past tense grammar</li>
+          <li>Running: 5-7 km, first tempo run</li>
+          <li>Startup: First revenue milestone or client delivery</li>
+          <li>Physique: 3 strength sessions/week locked in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-num" style="border-left-color:var(--accent4)"><div class="label">Phase 3</div><div class="days" style="color:var(--accent4)">D26–40</div></div>
+      <div class="phase-content" style="border-color:rgba(168,85,247,0.15)">
+        <h3>⚡ INTENSIFICATION — Peak Performance Mode</h3>
+        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.8rem;line-height:1.6">This is the hardest phase. You'll want to quit. Don't. Mock tests every 5 days. Running hits 10 km. Business projects deadlined. Your systems should feel automatic by now — ride that.</p>
+        <ul>
+          <li>CBSE: All subjects revision Round 1 complete</li>
+          <li>SAT: Score 1400+ on practice test</li>
+          <li>Italian: B1 reading comprehension started</li>
+          <li>Running: 8-10 km, weekly long run (14 km)</li>
+          <li>Physique: Visible improvement in posture & definition</li>
+          <li>Startup: 2 deliverables shipped or revenue tracked</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-num" style="border-left-color:var(--accent3)"><div class="label">Phase 4</div><div class="days" style="color:var(--accent3)">D41–50</div></div>
+      <div class="phase-content" style="border-color:rgba(255,107,53,0.15)">
+        <h3>🏁 CONSOLIDATION — Cement the Identity</h3>
+        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.8rem;line-height:1.6">Don't burn out on the final stretch. Reduce intensity by 15%, deepen quality. Review everything. Final mock tests. Italian speaking practice intensifies. Reflect on who you've become. Plan what comes next.</p>
+        <ul>
+          <li>CBSE: Full revision Round 2, weak topic blitz</li>
+          <li>SAT: Final 2 mocks, target score verification</li>
+          <li>Italian: B1 conversation simulation</li>
+          <li>Running: 15 km long run completed</li>
+          <li>Full Sunday Reset + 50-day audit</li>
+          <li>Write your "Next 50 Days" plan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title">WEEKLY <span class="hl">MILESTONES</span></div>
+  <div class="sec-sub">KEY CHECKPOINTS TO HIT EACH WEEK</div>
+
+  <div id="weekMilestones">
+    <div class="week-tabs">
+      <button class="week-tab active" onclick="showWeek(1)">Week 1</button>
+      <button class="week-tab" onclick="showWeek(2)">Week 2</button>
+      <button class="week-tab" onclick="showWeek(3)">Week 3</button>
+      <button class="week-tab" onclick="showWeek(4)">Week 4</button>
+      <button class="week-tab" onclick="showWeek(5)">Week 5</button>
+      <button class="week-tab" onclick="showWeek(6)">Week 6</button>
+      <button class="week-tab" onclick="showWeek(7)">Week 7+</button>
+    </div>
+    <div id="weekContent"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ TIMETABLE ═══════════════════════════════════════ -->
+<section class="section" id="timetable">
+  <div class="sec-title">DAILY <span class="hl">TIMETABLE</span></div>
+  <div class="sec-sub">IDEAL 24-HOUR OPERATING SCHEDULE</div>
+
+  <div class="callout">
+    <div class="callout-title">⬡ Architecture Note</div>
+    Built around your fixed 3-6 PM tuition block. Morning is sacred — protect it. The best deep work happens 7-11 AM when cognitive reserves are full. Two deep work blocks before tuition. Startup work in the evening post-tuition when creative energy returns. Hard cutoff at 10 PM. Sleep is not optional.
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden;margin-bottom:1.5rem">
+    <div class="time-row" style="background:var(--surface2)">
+      <div class="time-cell">05:45</div>
+      <div class="time-label"><strong>WAKE UP — No snooze protocol</strong><p><span class="time-badge badge-routine">Routine</span>Phone stays off. Immediate glass of water (500ml). Brush, splash cold water on face.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">06:00</div>
+      <div class="time-label"><strong>MORNING RUN</strong><p><span class="time-badge badge-fitness">Fitness</span>Easy pace, daily run per weekly plan. No earphones on easy days — practice breathing. Dynamic warmup 5 min before.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">07:00</div>
+      <div class="time-label"><strong>RETURN + COOLDOWN + SKINCARE</strong><p><span class="time-badge badge-routine">Routine</span>5 min stretching. 5 min foam roll or mobility. Shower. Skincare (3 min). Dress properly — looking put-together affects mindset.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">07:30</div>
+      <div class="time-label"><strong>MORNING FUEL</strong><p><span class="time-badge badge-routine">Routine</span>High protein breakfast. Eggs or paneer + complex carb. No junk. Water. Sit and eat — not scrolling.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">08:00</div>
+      <div class="time-label"><strong>DEEP WORK BLOCK 1 — Hardest Subject</strong><p><span class="time-badge badge-study">Academics</span>Maths or Physics problem sets. No phone in room. Pomodoro: 50 min work / 10 min break × 2. Active recall, not passive reading.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">10:00</div>
+      <div class="time-label"><strong>DEEP WORK BLOCK 2 — SAT / Italian</strong><p><span class="time-badge badge-study">SAT + Italian</span>Alternate daily: SAT one day, Italian next. SAT: timed section drills. Italian: new lesson + vocabulary review.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">11:30</div>
+      <div class="time-label"><strong>LIGHT BREAK + MOVEMENT</strong><p><span class="time-badge badge-recovery">Recovery</span>10 min walk or light mobility. Hydration. Quick review of morning's notes — spaced repetition trigger. No social media.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">12:00</div>
+      <div class="time-label"><strong>DEEP WORK BLOCK 3 — CBSE Subject 2 or CS</strong><p><span class="time-badge badge-study">Academics</span>Chemistry or Computer Science. Concept-focused. Diagrams, summaries. PYQ solving starts Week 2.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">13:30</div>
+      <div class="time-label"><strong>LUNCH + REST</strong><p><span class="time-badge badge-recovery">Recovery</span>Proper meal. 20 min genuine rest — no phone, light walking or eyes closed. Gut health = cognitive health.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">14:30</div>
+      <div class="time-label"><strong>PREP FOR TUITION + Italian Review</strong><p><span class="time-badge badge-study">Italian + Tuition Prep</span>Review tuition topics in advance (10-15 min). 15 min Italian on Duolingo or Anki. Gather materials.</p></div>
+    </div>
+    <div class="time-row" style="background:rgba(200,255,0,0.03)">
+      <div class="time-cell" style="color:var(--text)">15:00</div>
+      <div class="time-label"><strong>TUITION (LOCKED BLOCK)</strong><p><span class="time-badge badge-study">Tuition</span>Be 100% present. Pre-read topic. Ask questions. Take structured notes. This is your guided learning — use it.</p></div>
+    </div>
+    <div class="time-row" style="background:rgba(200,255,0,0.03)">
+      <div class="time-cell" style="color:var(--text)">18:00</div>
+      <div class="time-label"><strong>TUITION ENDS</strong><p><span class="time-badge badge-recovery">Transition</span>Walk home, no phone. 15 min decompression. Quick snack. Mentally transition to creative mode.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">18:30</div>
+      <div class="time-label"><strong>STRENGTH TRAINING (Mon/Wed/Fri/Sat)</strong><p><span class="time-badge badge-fitness">Physique</span>Compound lifts + calisthenics. 45-60 min max. Progressive overload. On rest days: 20 min yoga/mobility instead.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">19:30</div>
+      <div class="time-label"><strong>STARTUP / AGENCY DEEP WORK</strong><p><span class="time-badge badge-work">Startup</span>Client editing, web dev, AI automation. Creative energy peaks post-workout. 90 min focused sprint. No meetings before 7 PM.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">21:00</div>
+      <div class="time-label"><strong>TUITION NOTES REVIEW + SPACED REP</strong><p><span class="time-badge badge-study">Review</span>Process today's tuition notes. Add flashcards to Anki. 20-30 min. Consolidates memory during sleep.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">21:30</div>
+      <div class="time-label"><strong>EVENING ROUTINE — Wind Down</strong><p><span class="time-badge badge-routine">Routine</span>Skincare evening routine. Journal: 3 lines — what I did, what I'll fix, tomorrow's #1 priority. Tomorrow's plan ready.</p></div>
+    </div>
+    <div class="time-row">
+      <div class="time-cell">22:00</div>
+      <div class="time-label"><strong>PHONE OFF / WIND DOWN READING</strong><p><span class="time-badge badge-recovery">Recovery</span>No screens after 10 PM. Read 15-20 pages (books related to goals: aerospace, business, Italian). Low light.</p></div>
+    </div>
+    <div class="time-row" style="background:rgba(168,85,247,0.03)">
+      <div class="time-cell" style="color:var(--accent4)">22:30</div>
+      <div class="time-label"><strong>SLEEP — Non-Negotiable</strong><p><span class="time-badge badge-recovery">Sleep</span>7.5-8 hours minimum. Dark room, cool temperature. No phone in bed. Sleep is when your muscles grow and memory consolidates.</p></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:1rem">☀️ MORNING PROTOCOL (45 min)</div>
+      <div class="checklist-item" data-id="morning_0" onclick="togglePersistCheck(this,'morning_0')">
+        <div class="check-box"></div><div class="check-text">5:45 AM — Alarm off immediately. Feet on floor.</div>
+      </div>
+      <div class="checklist-item" data-id="morning_1" onclick="togglePersistCheck(this,'morning_1')">
+        <div class="check-box"></div><div class="check-text">Drink 500ml water before anything else</div>
+      </div>
+      <div class="checklist-item" data-id="morning_2" onclick="togglePersistCheck(this,'morning_2')">
+        <div class="check-box"></div><div class="check-text">5 min: Brush, face wash, 30-second cold splash</div>
+      </div>
+      <div class="checklist-item" data-id="morning_3" onclick="togglePersistCheck(this,'morning_3')">
+        <div class="check-box"></div><div class="check-text">Dynamic warmup (leg swings, arm circles, squats)</div>
+      </div>
+      <div class="checklist-item" data-id="morning_4" onclick="togglePersistCheck(this,'morning_4')">
+        <div class="check-box"></div><div class="check-text">Run gear on — no excuses, no thinking</div>
+      </div>
+      <div class="checklist-item" data-id="morning_5" onclick="togglePersistCheck(this,'morning_5')">
+        <div class="check-box"></div><div class="check-text">Post-run: 5 min stretch, 2 min breathwork</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:1rem">🌙 NIGHT PROTOCOL (30 min)</div>
+      <div class="checklist-item" data-id="night_0" onclick="togglePersistCheck(this,'night_0')">
+        <div class="check-box"></div><div class="check-text">Log today's work in tracker (honest numbers only)</div>
+      </div>
+      <div class="checklist-item" data-id="night_1" onclick="togglePersistCheck(this,'night_1')">
+        <div class="check-box"></div><div class="check-text">Write 3-line journal: done / fix / tomorrow's #1</div>
+      </div>
+      <div class="checklist-item" data-id="night_2" onclick="togglePersistCheck(this,'night_2')">
+        <div class="check-box"></div><div class="check-text">Evening skincare (cleanser + moisturiser)</div>
+      </div>
+      <div class="checklist-item" data-id="night_3" onclick="togglePersistCheck(this,'night_3')">
+        <div class="check-box"></div><div class="check-text">Phone on silent, face down, not in bed</div>
+      </div>
+      <div class="checklist-item" data-id="night_4" onclick="togglePersistCheck(this,'night_4')">
+        <div class="check-box"></div><div class="check-text">Lay out tomorrow's clothes & gear tonight</div>
+      </div>
+      <div class="checklist-item" data-id="night_5" onclick="togglePersistCheck(this,'night_5')">
+        <div class="check-box"></div><div class="check-text">Read 15 min. Lights out by 10:30 PM hard.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ ACADEMICS ═══════════════════════════════════════ -->
+<section class="section" id="academics">
+  <div class="sec-title">CBSE CLASS 12 <span class="hl">SYSTEM</span></div>
+  <div class="sec-sub">PCM + COMPUTER SCIENCE — BOARDS MASTERY ENGINE</div>
+
+  <div class="callout">
+    <div class="callout-title">⬡ The Science of Studying (What Actually Works)</div>
+    Passive re-reading is one of the least effective study methods. Active recall (testing yourself without notes) improves long-term retention by 40–50%. Spaced repetition prevents forgetting by timing review sessions at optimal intervals. Interleaving subjects (switching between Maths and Chemistry) builds stronger neural connections than blocking one subject for hours. This system is built on these principles — not textbook grinding.
+  </div>
+
+  <div class="two-col" style="margin-bottom:1.5rem">
+    <div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>⚛️ PHYSICS — Priority Topics</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Electrostatics (Gauss Law, Capacitors) — High weightage, formulaic</li>
+              <li>Current Electricity — numerical-heavy, do 20 PYQs minimum</li>
+              <li>Magnetic Effects — Biot-Savart, Ampere's Law</li>
+              <li>Electromagnetic Induction — Faraday, Lenz, numericals</li>
+              <li>Optics — Ray optics + Wave optics (both in boards)</li>
+              <li>Dual Nature of Matter — Photoelectric effect numericals</li>
+              <li>Atoms & Nuclei — Conceptual + short numericals</li>
+              <li>Semiconductors — Diagrams heavy, learn all circuit symbols</li>
+              <li class="cyan">Revision strategy: NCERT → 5 PYQ per chapter → HC Verma selected → Mock</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>🧪 CHEMISTRY — Priority Topics</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Solutions — colligative properties, numericals</li>
+              <li>Electrochemistry — cell reactions, Nernst equation</li>
+              <li>Chemical Kinetics — integrated rate laws, Arrhenius</li>
+              <li>Coordination Compounds — IUPAC naming, isomerism</li>
+              <li>Haloalkanes & Haloarenes — SN1/SN2, named reactions</li>
+              <li>Alcohols, Phenols, Ethers — conversion reactions</li>
+              <li>Amines — basicity order, Hinsberg test</li>
+              <li>Biomolecules — theory heavy, diagram-based</li>
+              <li class="cyan">Strategy: NCERT line-by-line for organic. Inorganic from NCERT tables. 3 PYQ per chapter.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>📐 MATHEMATICS — Priority Topics</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Relations & Functions — Composition, inverse, 1-1/onto</li>
+              <li>Inverse Trig — Principal values, identities</li>
+              <li>Matrices & Determinants — Properties, cofactors, Cramer's rule</li>
+              <li>Continuity & Differentiability — Chain rule, implicit, parametric</li>
+              <li>Applications of Derivatives — Increasing/decreasing, maxima/minima</li>
+              <li>Integrals — All standard forms, by parts, partial fractions</li>
+              <li>Differential Equations — Variable separable, linear DE</li>
+              <li>Vectors & 3D Geometry — Dot/cross product, lines, planes</li>
+              <li>Linear Programming — Feasible region, corner point method</li>
+              <li>Probability — Bayes' theorem, distributions</li>
+              <li class="cyan">Do 10 problems per topic. Speed matters — aim 3 min/question in practice.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>💻 COMPUTER SCIENCE — Priority Topics</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Python: OOP, file handling, error handling</li>
+              <li>Data Structures: Stack, Queue using lists</li>
+              <li>MySQL: SELECT, JOIN, GROUP BY, aggregate functions</li>
+              <li>SQL + Python connectivity</li>
+              <li>Networking: OSI model, topologies, protocols (TCP/IP, HTTP)</li>
+              <li>Cyber Security: basic concepts only</li>
+              <li class="cyan">CS is your highest scoring subject. Don't neglect it. Boards CS is 80% NCERT. Do every exercise.</li>
+              <li class="orange">Practical exam prep: file handling programs, database programs (keep 10 ready)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title" style="font-size:1.4rem">REVISION <span class="hl">SYSTEM</span></div>
+  <div class="sec-sub">SPACED REPETITION + ACTIVE RECALL PROTOCOL</div>
+
+  <table class="data-table" style="margin-bottom:1.5rem">
+    <tr><th>Method</th><th>How</th><th>When</th></tr>
+    <tr><td>Active Recall</td><td>Close the book. Attempt to recall concepts on blank paper. Check errors.</td><td>Every study session end</td></tr>
+    <tr><td>Spaced Repetition</td><td>Anki flashcards. Hard cards appear daily, easy cards every 4-7 days.</td><td>Morning Anki review (15 min)</td></tr>
+    <tr><td>Feynman Technique</td><td>Explain the concept aloud as if teaching a 10-year-old. Gaps = weak points.</td><td>After each new chapter</td></tr>
+    <tr><td>PYQ Practice</td><td>Previous Year Questions from 2015–2024. Sorted by topic. Do in exam conditions.</td><td>From Week 2 onwards</td></tr>
+    <tr><td>Error Log</td><td>Notebook: write every wrong answer, why you got it wrong, correct approach.</td><td>After every practice set</td></tr>
+    <tr><td>Mock Tests</td><td>Full papers under timed conditions. No open book. Review same day.</td><td>Every Sunday from Week 3</td></tr>
+    <tr><td>Interleaving</td><td>Switch between subjects mid-session. Maths → Chemistry → back to Maths.</td><td>Afternoon deep work blocks</td></tr>
+  </table>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">🎯 50-Day CBSE Roadmap</div>
+      <div class="card-body">
+        <div class="milestone" style="padding:0.7rem;margin-bottom:0.5rem">
+          <div class="m-day" style="font-size:1.2rem;min-width:50px">D1-12</div>
+          <div class="m-sep"></div>
+          <div class="m-content" style="padding-left:0.8rem"><h4 style="font-size:0.8rem">Chapter 1-3 each subject. First pass read-through. Notes creation.</h4></div>
+        </div>
+        <div class="milestone" style="padding:0.7rem;margin-bottom:0.5rem;border-color:rgba(0,229,255,0.15)">
+          <div class="m-day" style="font-size:1.2rem;min-width:50px;color:var(--accent2)">D13-25</div>
+          <div class="m-sep"></div>
+          <div class="m-content" style="padding-left:0.8rem"><h4 style="font-size:0.8rem">Chapters 4-7 each subject + first PYQ round. Active recall daily.</h4></div>
+        </div>
+        <div class="milestone" style="padding:0.7rem;margin-bottom:0.5rem;border-color:rgba(168,85,247,0.15)">
+          <div class="m-day" style="font-size:1.2rem;min-width:50px;color:var(--accent4)">D26-40</div>
+          <div class="m-sep"></div>
+          <div class="m-content" style="padding-left:0.8rem"><h4 style="font-size:0.8rem">Complete syllabus revision. Mock tests weekly. Error log review.</h4></div>
+        </div>
+        <div class="milestone" style="padding:0.7rem;border-color:rgba(255,107,53,0.15)">
+          <div class="m-day" style="font-size:1.2rem;min-width:50px;color:var(--accent3)">D41-50</div>
+          <div class="m-sep"></div>
+          <div class="m-content" style="padding-left:0.8rem"><h4 style="font-size:0.8rem">Weak topic blitz. 2 full mocks. Consolidate notes. Board-ready.</h4></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚠️ WEAK TOPIC SYSTEM</div>
+      <div class="card-body" style="line-height:1.8">
+        <p style="margin-bottom:0.8rem">When you find a topic you keep getting wrong, follow this protocol — don't just re-read it:</p>
+        <div class="rule-block" style="margin-bottom:0.6rem">
+          <div class="rule-num">1</div>
+          <div class="rule-text"><strong>Diagnose</strong><p>Why exactly are you getting it wrong? Concept gap? Formula forgot? Silly error? Be specific.</p></div>
+        </div>
+        <div class="rule-block" style="margin-bottom:0.6rem">
+          <div class="rule-num">2</div>
+          <div class="rule-text"><strong>Feynman it</strong><p>Explain it out loud from scratch. Find exactly where your explanation breaks down.</p></div>
+        </div>
+        <div class="rule-block" style="margin-bottom:0.6rem">
+          <div class="rule-num">3</div>
+          <div class="rule-text"><strong>Do 10 problems of that type back-to-back</strong><p>Massed practice on the exact weak point until you stop making errors.</p></div>
+        </div>
+        <div class="rule-block">
+          <div class="rule-num">4</div>
+          <div class="rule-text"><strong>Spaced review in 3 days + 7 days</strong><p>Add to Anki. Revisit the topic in a fresh session at Day+3 and Day+7.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SAT ═══════════════════════════════════════ -->
+<section class="section" id="sat">
+  <div class="sec-title">SAT <span class="hl">1500+ SYSTEM</span></div>
+  <div class="sec-sub">DIGITAL SAT PREPARATION ENGINE</div>
+
+  <div class="callout cyan">
+    <div class="callout-title">⬡ The 1500+ Reality Check</div>
+    The Digital SAT is scored 400-1600. To hit 1500+, you need roughly 750+ in Math and 750+ in EBRW. As a Class 12 PCM student, Math should be your strongest section — target 780+. Verbal (Reading + Writing) requires consistent vocabulary work and reading comprehension strategy. Your CBSE preparation actually helps SAT Math significantly. The test rewards precision, not just knowledge.
+  </div>
+
+  <div class="grid-3" style="margin-bottom:1.5rem">
+    <div class="card card-accent">
+      <div class="card-icon">📐</div>
+      <div class="card-title">SAT Math</div>
+      <div class="card-body">Algebra, Advanced Math, Problem Solving, Geometry. As a PCM student you're ahead. Focus on speed and precision. 44 questions in 70 min.</div>
+    </div>
+    <div class="card card-accent2">
+      <div class="card-icon">📖</div>
+      <div class="card-title">Reading & Writing</div>
+      <div class="card-body">54 questions in 64 min. Grammar rules, vocabulary in context, rhetoric, information/ideas. Consistent daily reading habit is the biggest lever.</div>
+    </div>
+    <div class="card card-accent3">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">Error Log System</div>
+      <div class="card-body">Every wrong answer documented: the question type, why you missed it, the correct approach. Review weekly. Patterns reveal your actual weak spots.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>📐 Math Strategy & Topics</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Linear equations/inequalities — bread and butter, lose 0 marks here</li>
+              <li>Systems of equations — fast substitution method</li>
+              <li>Quadratics — vertex form, discriminant, factoring</li>
+              <li>Exponential functions — growth/decay models</li>
+              <li>Statistics — mean, median, standard deviation interpretation</li>
+              <li>Geometry — area, volume, similar triangles, circles</li>
+              <li>Trigonometry — SOH-CAH-TOA, radians, unit circle basics</li>
+              <li class="cyan">Strategy: If you know it, do it fast. If unsure, skip then return. Never get stuck > 90 sec.</li>
+              <li class="cyan">Practice with Bluebook (official app) exclusively for realistic digital format</li>
+              <li class="orange">Khan Academy SAT + College Panda Math book = two best free resources</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>📖 Reading & Writing Strategy</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Information and Ideas — Read questions first, find specific textual evidence</li>
+              <li>Craft and Structure — "Most logically completes the passage" = context vocabulary</li>
+              <li>Expression of Ideas — rhetorical purpose, transitions, thesis questions</li>
+              <li>Standard English — comma rules, subject-verb agreement, pronoun reference</li>
+              <li class="cyan">Grammar rules to memorize: comma splices, apostrophes, semicolon usage, parallel structure, dangling modifiers</li>
+              <li>Daily reading: NY Times, The Atlantic, or any English newspaper (15 min minimum)</li>
+              <li class="cyan">Vocabulary: Learn 10 high-frequency SAT words daily from Word Power Made Easy</li>
+              <li class="orange">Official SAT practice tests (8 available) — gold standard material only</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <table class="data-table">
+        <tr><th>Week</th><th>SAT Focus</th><th>Target</th></tr>
+        <tr><td>Week 1</td><td>Diagnostic test. Identify baseline score + gap analysis.</td><td>Score recorded</td></tr>
+        <tr><td>Week 2</td><td>Math: Algebra + Advanced Math drills. R&W: Grammar rules 1-4.</td><td>20 drills/day</td></tr>
+        <tr><td>Week 3</td><td>Full practice test #2. Error log analysis.</td><td>+50 pts from baseline</td></tr>
+        <tr><td>Week 4</td><td>Math: Geometry + Stats. R&W: Vocabulary + Rhetoric.</td><td>1350+ practice</td></tr>
+        <tr><td>Week 5</td><td>Full test #3 + timed section sprints.</td><td>1400+ practice</td></tr>
+        <tr><td>Week 6</td><td>Weak section targeted drilling. Error log review.</td><td>Consistent 1400+</td></tr>
+        <tr><td>Week 7</td><td>Final 2 tests. Performance audit. Booking real test.</td><td>1450–1500+</td></tr>
+      </table>
+      <div class="callout" style="margin-top:1rem">
+        <div class="callout-title">⬡ Timing Strategy</div>
+        Digital SAT modules: if you finish early in module 1, you're doing better — it unlocks harder questions in module 2 (and higher max scores). Accuracy > speed for the first module. Speed + accuracy for module 2.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ ITALIAN ═══════════════════════════════════════ -->
+<section class="section" id="italian">
+  <div class="sec-title">ITALIAN <span class="hl">B1 SYSTEM</span></div>
+  <div class="sec-sub">50 DAYS TO INTERMEDIATE PROFICIENCY</div>
+
+  <div class="callout cyan">
+    <div class="callout-title">⬡ The B1 Reality Check</div>
+    B1 means: you can handle most situations while travelling in Italy, understand the main points of clear standard speech, produce simple connected text, and describe experiences and events. In 50 days with 45-60 minutes daily, reaching B1 from zero is ambitious but possible if you already have some exposure. From A1/A2, it's very achievable. The key: immersion beats grammar drilling. Use the language daily, not just study it.
+  </div>
+
+  <div class="grid-4" style="margin-bottom:1.5rem">
+    <div class="card card-accent2">
+      <div class="card-icon">📚</div>
+      <div class="card-title">Vocabulary</div>
+      <div class="card-body">1500+ words for B1. 20 new words/day via Anki. Thematic learning: food, travel, academics, emotions, numbers, time.</div>
+    </div>
+    <div class="card card-accent2">
+      <div class="card-icon">🎵</div>
+      <div class="card-title">Listening</div>
+      <div class="card-body">Italian podcasts (Coffee Break Italian), RAI news at slow speed, Italian songs analysis. 20 min daily minimum.</div>
+    </div>
+    <div class="card card-accent2">
+      <div class="card-icon">🗣️</div>
+      <div class="card-title">Speaking</div>
+      <div class="card-body">Shadowing technique from Week 2. Self-talk in Italian daily (narrate your morning routine in Italian). iTalki tutor sessions from Week 4.</div>
+    </div>
+    <div class="card card-accent2">
+      <div class="card-icon">✍️</div>
+      <div class="card-title">Grammar</div>
+      <div class="card-body">Structure-first approach. Present → Past (Passato Prossimo) → Future → Subjunctive (B1 requirement). Grammar in context, not isolation.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <table class="data-table">
+        <tr><th>Phase</th><th>Focus</th><th>Grammar Target</th></tr>
+        <tr><td>D1-12</td><td>A1 Foundation review. 200 core words. Phonics.</td><td>Present tense (all verbs)</td></tr>
+        <tr><td>D13-20</td><td>A2 Grammar. Numbers, time, dates. Daily topics.</td><td>Passato Prossimo</td></tr>
+        <tr><td>D21-30</td><td>A2 → B1 transition. Reading simple texts.</td><td>Imperfetto, Futuro Semplice</td></tr>
+        <tr><td>D31-40</td><td>B1 vocabulary loading. Listening comprehension.</td><td>Conditional, Reflexive verbs</td></tr>
+        <tr><td>D41-50</td><td>B1 speaking simulation. Self-introduction fluency.</td><td>Congiuntivo Presente (basics)</td></tr>
+      </table>
+
+      <div class="card" style="margin-top:1rem">
+        <div class="card-title">🎧 Daily Italian Routine (45 min)</div>
+        <div style="font-size:0.8rem;line-height:1.9;color:var(--muted)">
+          <div style="display:flex;gap:0.8rem;margin-bottom:0.4rem"><span style="color:var(--accent2);font-family:'DM Mono',monospace;font-size:0.65rem;min-width:60px">0-15 min</span><span>Duolingo or Anki vocabulary (20 new words + 30 review)</span></div>
+          <div style="display:flex;gap:0.8rem;margin-bottom:0.4rem"><span style="color:var(--accent2);font-family:'DM Mono',monospace;font-size:0.65rem;min-width:60px">15-30 min</span><span>Grammar lesson from "Italian Grammar in Practice" or YouTube (Learn Italian with Lucrezia)</span></div>
+          <div style="display:flex;gap:0.8rem;margin-bottom:0.4rem"><span style="color:var(--accent2);font-family:'DM Mono',monospace;font-size:0.65rem;min-width:60px">30-45 min</span><span>Listening (Coffee Break Italian podcast) + shadowing 2 sentences from the episode</span></div>
+          <div style="display:flex;gap:0.8rem"><span style="color:var(--accent2);font-family:'DM Mono',monospace;font-size:0.65rem;min-width:60px">+Micro</span><span>Phone language set to Italian. Think in Italian while walking/running.</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-title">📱 Best Resources Stack</div>
+        <div style="font-size:0.82rem;line-height:1.9;color:var(--muted)">
+          <div><span class="tag tag-cyan" style="margin-right:0.5rem">App</span>Duolingo (habits) + Anki (vocabulary)</div>
+          <div><span class="tag tag-cyan" style="margin-right:0.5rem">Podcast</span>Coffee Break Italian (beginner-friendly)</div>
+          <div><span class="tag tag-cyan" style="margin-right:0.5rem">YouTube</span>Learn Italian with Lucrezia (natural)</div>
+          <div><span class="tag tag-cyan" style="margin-right:0.5rem">YouTube</span>Italy Made Easy (grammar explanations)</div>
+          <div><span class="tag tag-cyan" style="margin-right:0.5rem">Book</span>Italian Grammar in Practice (Soluzioni)</div>
+          <div><span class="tag tag-cyan" style="margin-right:0.5rem">Speaking</span>iTalki — $10/hr tutors from Week 4</div>
+          <div><span class="tag tag-cyan" style="margin-right:0.5rem">Immersion</span>RAI News in Italian (slow-paced versions)</div>
+          <div><span class="tag tag-cyan" style="margin-right:0.5rem">Music</span>Italian playlist — analyze lyrics with Genius</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 B1 Checklist (End of 50 Days)</div>
+        <div class="checklist-item" data-id="b1_0" onclick="togglePersistCheck(this,'b1_0')">
+          <div class="check-box"></div><div class="check-text">Self-introduction (2 min) fluently in Italian</div>
+        </div>
+        <div class="checklist-item" data-id="b1_1" onclick="togglePersistCheck(this,'b1_1')">
+          <div class="check-box"></div><div class="check-text">Understand 70% of slow-paced Italian audio</div>
+        </div>
+        <div class="checklist-item" data-id="b1_2" onclick="togglePersistCheck(this,'b1_2')">
+          <div class="check-box"></div><div class="check-text">Read and understand simple Italian paragraphs</div>
+        </div>
+        <div class="checklist-item" data-id="b1_3" onclick="togglePersistCheck(this,'b1_3')">
+          <div class="check-box"></div><div class="check-text">Past, present, future tenses — all solid</div>
+        </div>
+        <div class="checklist-item" data-id="b1_4" onclick="togglePersistCheck(this,'b1_4')">
+          <div class="check-box"></div><div class="check-text">1000+ vocabulary words in Anki</div>
+        </div>
+        <div class="checklist-item" data-id="b1_5" onclick="togglePersistCheck(this,'b1_5')">
+          <div class="check-box"></div><div class="check-text">Describe your daily routine in Italian smoothly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FITNESS ═══════════════════════════════════════ -->
+<section class="section" id="fitness">
+  <div class="sec-title">FITNESS & <span class="hl">MARATHON SYSTEM</span></div>
+  <div class="sec-sub">50-DAY ENDURANCE PROGRESSION PLAN</div>
+
+  <div class="callout orange">
+    <div class="callout-title">⬡ The Science of Endurance Building</div>
+    80% of your runs should be at easy pace (Zone 2 — conversational). Only 20% should be hard. This is the polarized training model used by elite endurance athletes. Easy running builds aerobic base, mitochondrial density, and fat oxidation. Hard runs (tempo, intervals) build VO2 max and lactate threshold. Running too hard too often = injury. Follow this structure and you'll be running 15 km+ by Day 50.
+  </div>
+
+  <div id="runningPlan"></div>
+
+  <div class="glow-line"></div>
+
+  <div class="two-col">
+    <div>
+      <div class="sec-title" style="font-size:1.4rem">RUN <span class="hl">TYPES</span></div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>🟢 Easy Run (EZ) — 80% of volume</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Pace: conversational — you can hold full sentences comfortably</li>
+              <li>Purpose: aerobic base, fat oxidation, recovery</li>
+              <li>Heart rate: 120-140 BPM (Zone 2)</li>
+              <li>Feeling: this should feel almost too easy. That's correct.</li>
+              <li class="cyan">Most beginners run their easy runs too hard — this kills adaptation. Slow down.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>🟡 Tempo Run — weekly once (Phase 2+)</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Pace: comfortably hard — you can speak 2-3 words but not sentences</li>
+              <li>Duration: 20-30 minutes at tempo pace</li>
+              <li>Purpose: raises lactate threshold — makes easy pace feel easier over time</li>
+              <li>Format: 10 min easy warmup → 20 min tempo → 10 min easy cooldown</li>
+              <li class="cyan">Start Week 3. Do not do tempo when fatigued or in heat.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>🔴 Interval Training — biweekly (Phase 3+)</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Format: 400m hard / 400m walk or jog × 6-8 reps</li>
+              <li>Purpose: VO2 max development, speed, mental toughness</li>
+              <li>Start: Week 5 only if you've built consistent base</li>
+              <li class="cyan">Warm up and cool down 10 min each. Core work after intervals.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-title">🛡️ Injury Prevention Protocol</div>
+        <div class="card-body" style="line-height:1.9">
+          <div style="color:var(--text);margin-bottom:0.3rem"><strong>The 10% Rule:</strong> Never increase weekly mileage by more than 10% per week</div>
+          <div style="margin-bottom:0.3rem">Pre-run: 5 min dynamic warmup (leg swings, hip circles, high knees, calf raises)</div>
+          <div style="margin-bottom:0.3rem">Post-run: 5-8 min static stretching (calf, quad, hamstring, IT band, hip flexor)</div>
+          <div style="margin-bottom:0.3rem">Strength train 3x/week — strong glutes & core = knee protection</div>
+          <div style="margin-bottom:0.3rem">If any sharp pain: STOP. Don't run through pain (soreness is OK, pain is not)</div>
+          <div>Foam roll calves and quads 3-4 times/week for 5 minutes</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🫁 Running Breathing Protocol</div>
+        <div class="card-body" style="line-height:1.9">
+          <div style="margin-bottom:0.4rem"><strong style="color:var(--accent)">4:4 Rhythm:</strong> Inhale 4 steps, Exhale 4 steps (easy pace)</div>
+          <div style="margin-bottom:0.4rem"><strong style="color:var(--accent)">2:2 Rhythm:</strong> Inhale 2, exhale 2 (tempo/intervals)</div>
+          <div style="margin-bottom:0.4rem">Breathe through both nose and mouth when needed</div>
+          <div style="margin-bottom:0.4rem">Belly breathing (diaphragm) > chest breathing — prevents side stitches</div>
+          <div>If stitch develops: slow pace, press fingers on the spot, exhale forcefully</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glow-line"></div>
+  <div class="sec-title" style="font-size:1.4rem">RUNNER'S <span class="hl">NUTRITION</span></div>
+  <div class="grid-3" style="margin-bottom:0">
+    <div class="card">
+      <div class="card-title">🕕 Pre-Run Fuel</div>
+      <div class="card-body">Morning runs: run fasted or with a banana 30 min before. Avoid high-fat, high-fiber foods within 2 hours of running. Hydrate 500ml water before running.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🍳 Post-Run Recovery</div>
+      <div class="card-body">Within 45 min: carb + protein combo. 3-4 eggs with roti, or paneer bhurji + chapati, or Greek yogurt with banana. This is the anabolic window — use it.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">💧 Daily Hydration</div>
+      <div class="card-body">3-3.5 litres water daily (more in Rajasthan heat). Add electrolytes (pinch of salt + lemon) after runs over 8 km. Avoid caffeine after 2 PM — it disrupts sleep quality.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ PHYSIQUE ═══════════════════════════════════════ -->
+<section class="section" id="physique">
+  <div class="sec-title">MODEL PHYSIQUE <span class="hl">SYSTEM</span></div>
+  <div class="sec-sub">LEAN ATHLETIC DEVELOPMENT — EVIDENCE-BASED ONLY</div>
+
+  <div class="callout">
+    <div class="callout-title">⬡ The Physique Blueprint Reality</div>
+    At 16, you have exceptional hormonal conditions for muscle development. You don't need extreme programs — progressive overload + sufficient protein + consistent sleep = results. For a lean "model" physique, the goal is: low body fat (~10-12%) + developed upper body (shoulders/lats/chest) + strong core + runner's legs. Running handles fat loss and legs. Strength training builds the upper body. No steroids, no crash diets — just compound movements, protein, and consistency.
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="sec-title" style="font-size:1.4rem">WORKOUT <span class="hl">SCHEDULE</span></div>
+      <table class="data-table" style="margin-bottom:1.5rem">
+        <tr><th>Day</th><th>Focus</th><th>Volume</th></tr>
+        <tr><td>Monday</td><td>Push (Chest / Shoulders / Triceps)</td><td>45-55 min</td></tr>
+        <tr><td>Tuesday</td><td>Run (Easy) — no lifting</td><td>Run only</td></tr>
+        <tr><td>Wednesday</td><td>Pull (Back / Biceps) + Core</td><td>45-55 min</td></tr>
+        <tr><td>Thursday</td><td>Run (Tempo from Week 3) — no lifting</td><td>Run + Core 15 min</td></tr>
+        <tr><td>Friday</td><td>Legs + Core (Squat / Deadlift / Lunge focus)</td><td>45-55 min</td></tr>
+        <tr><td>Saturday</td><td>Full Body or weak point focus</td><td>45 min</td></tr>
+        <tr><td>Sunday</td><td>Long Run + Active Recovery (yoga/stretch)</td><td>Long Run + 20 min mobility</td></tr>
+      </table>
+
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>💪 PUSH DAY (Home/Gym adaptable)</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Push-ups or Bench Press — 4×8-12 (chest base)</li>
+              <li>Pike Push-ups or Overhead Press — 3×10-12 (shoulder pressing)</li>
+              <li>Lateral Raises — 3×12-15 (side delts = that width)</li>
+              <li>Dips or Tricep Pushdowns — 3×10-12</li>
+              <li>Diamond Push-ups or Close Grip Press — 2×12</li>
+              <li class="cyan">Progressive Overload: add 1-2 reps OR increase weight every week</li>
+              <li class="orange">No ego lifting. Form > weight. Slow eccentrics (3 sec down) build more muscle.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>🔙 PULL DAY</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Pull-ups or Lat Pulldown — 4×5-10 (V-taper foundation)</li>
+              <li>Bent Over Rows or Dumbbell Rows — 3×10-12</li>
+              <li>Face Pulls or Band Pull-Aparts — 3×15 (posture gold)</li>
+              <li>Bicep Curls — 3×12 (compound first, isolation after)</li>
+              <li>Reverse Fly — 3×12 (rear delts = posture + thickness)</li>
+              <li class="cyan">Lat pullover (cable or DB) for rib cage expansion — great for aesthetics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>🦵 LEG DAY</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Squats (Barbell/Goblet/Bodyweight) — 4×10-12</li>
+              <li>Romanian Deadlift — 3×10-12 (hamstring + glute = runner's posterior chain)</li>
+              <li>Walking Lunges — 3×12/leg</li>
+              <li>Calf Raises — 4×20 (important for running too)</li>
+              <li>Glute Bridges — 3×15 (knee protection + sprinting power)</li>
+              <li class="cyan">Leg day is important for runners — don't skip. Strong posterior chain prevents knee injuries.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-title">🍽️ Nutrition for Physique</div>
+        <div class="card-body" style="line-height:1.9">
+          <div style="margin-bottom:0.4rem"><strong style="color:var(--accent)">Protein: 1.6-2g per kg bodyweight daily</strong></div>
+          <div style="margin-bottom:0.3rem">Sources: Eggs (most efficient), paneer, lentils/dal, curd, chicken/fish if non-veg</div>
+          <div style="margin-bottom:0.4rem"><strong style="color:var(--accent)">Calories: slight surplus (200-300 kcal) on training days, maintenance on rest</strong></div>
+          <div style="margin-bottom:0.3rem">Complex carbs: oats, roti, rice, sweet potato — not junk</div>
+          <div style="margin-bottom:0.3rem">Fats: nuts, ghee, olive oil — healthy fats support testosterone at your age</div>
+          <div style="margin-bottom:0.4rem"><strong style="color:var(--accent)">Do NOT do extreme caloric restriction. You're 16. Eat enough.</strong></div>
+          <div>Supplements (optional): Whey protein if hitting protein goals is hard. Creatine (5g/day after 3 months consistency). That's it.</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-title">🏃‍♂️ Posture System</div>
+        <div class="card-body" style="line-height:1.9">
+          <div><strong style="color:var(--accent)">Most important aesthetic improvement you can make</strong></div>
+          <div>Daily: chin tucks (10 × 3 sets), shoulder blade squeezes (15 × 3)</div>
+          <div>Face Pulls and Band Pull-Aparts — do these every training day</div>
+          <div>Chest stretches — hold doorframe stretch 30 sec × 3</div>
+          <div>Hip flexor stretch daily (sitting kills them)</div>
+          <div>Wall angels: 10 reps daily for scapular mobility</div>
+          <div style="margin-top:0.4rem;color:var(--accent)">Fix your posture and you gain 3 cm of apparent height and completely transform how you look clothed.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">😴 Sleep & Recovery</div>
+        <div class="card-body" style="line-height:1.9">
+          <div>Muscle is built during sleep, not during the workout. Sleep is mandatory.</div>
+          <div>7.5-8 hours minimum. Consistency matters more than duration.</div>
+          <div>Cold/lukewarm shower after workouts = faster recovery</div>
+          <div>Deload Week: every 4th week, reduce volume by 40%. Don't skip this.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ GLOW UP ═══════════════════════════════════════ -->
+<section class="section" id="glowup">
+  <div class="sec-title">GLOW UP <span class="hl">SYSTEM</span></div>
+  <div class="sec-sub">FACIAL AESTHETICS + GROOMING + PRESENCE — EVIDENCE-BASED</div>
+
+  <div class="callout">
+    <div class="callout-title">⬡ The Real Glow Up Framework</div>
+    Most "looksmaxxing" content online is pseudoscience or harmful. What actually works: sleep quality (skin and face), body fat reduction (reveals facial structure), hydration (skin clarity), grooming discipline (huge ROI), posture (instant presence upgrade), and fitness. The difference between a well-groomed, fit, well-dressed 16-year-old and an average one is enormous. No shortcuts. Just the right inputs.
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="sec-title" style="font-size:1.4rem">SKIN <span class="hl">ROUTINE</span></div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-title">☀️ Morning (5 min)</div>
+        <div class="skin-step">
+          <div class="skin-icon">1</div>
+          <div class="skin-text"><strong>Gentle Cleanser</strong><p>Cetaphil or CeraVe gentle cleanser. Removes overnight oil. Do NOT use soap — destroys skin barrier.</p></div>
+        </div>
+        <div class="skin-step">
+          <div class="skin-icon">2</div>
+          <div class="skin-text"><strong>Moisturiser + SPF</strong><p>Neutrogena or CeraVe moisturiser with SPF 30+. SPF is non-negotiable — Jaipur sun is intense and UV damage compounds over years.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🌙 Night (5 min)</div>
+        <div class="skin-step">
+          <div class="skin-icon">1</div>
+          <div class="skin-text"><strong>Double Cleanse on workout days</strong><p>Remove sunscreen/sweat: micellar water or gentle cleanser × 2 passes.</p></div>
+        </div>
+        <div class="skin-step">
+          <div class="skin-icon">2</div>
+          <div class="skin-text"><strong>Niacinamide serum (optional but effective)</strong><p>Minimises pores, reduces oil, improves skin tone over 4-6 weeks. The Ordinary 10% Niacinamide — ₹400 and highly effective.</p></div>
+        </div>
+        <div class="skin-step">
+          <div class="skin-icon">3</div>
+          <div class="skin-text"><strong>Moisturiser</strong><p>Hydrate. Dehydrated skin looks tired and aged. If acne-prone, use non-comedogenic moisturiser.</p></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-title" style="font-size:1.4rem">GROOMING <span class="hl">SYSTEM</span></div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-title">✂️ Hair</div>
+        <div class="card-body" style="line-height:1.9">
+          <div style="margin-bottom:0.3rem">Get a proper haircut every 4-5 weeks. Find a good barber who understands your face shape.</div>
+          <div style="margin-bottom:0.3rem">Oval/diamond/heart face: most cuts work. Round face: taper on sides, length on top. Square jaw: textured cuts.</div>
+          <div style="margin-bottom:0.3rem">Use 2-in-1 shampoo+conditioner max 3x/week. Overwashing dries scalp.</div>
+          <div style="margin-bottom:0.3rem">Hair styling: matte clay or putty for natural textured looks. Avoid heavy gel/wax — looks cheap.</div>
+          <div style="color:var(--accent)">Italian aesthetic suggestion: pushed back textured look or French crop — both clean and work for aerospace/professional settings.</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-title">🧔 Beard / Facial Hair</div>
+        <div class="card-body" style="line-height:1.9">
+          <div>At 16, growth varies. Whatever you have — keep it clean and intentional.</div>
+          <div>If sparse: clean shave always beats patchy stubble. Use a safety razor or quality razor.</div>
+          <div>If decent growth: define a neckline and cheek line. Use a precision trimmer.</div>
+          <div style="color:var(--accent)">Moisturise after shaving. Post-shave redness + razor bumps = harsh razor + no moisturiser.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">👕 Fashion Basics</div>
+        <div class="card-body" style="line-height:1.9">
+          <div style="margin-bottom:0.3rem"><strong style="color:var(--accent)">Fit > Brand.</strong> A perfectly fitted H&M shirt destroys an ill-fitting Gucci one.</div>
+          <div style="margin-bottom:0.3rem">Build a capsule wardrobe: 5 neutral tees (white, black, grey, navy, olive), 2 straight-leg jeans, 1 chino, 1 clean white sneaker, 1 leather or chelsea boot.</div>
+          <div style="margin-bottom:0.3rem">Italian reference aesthetic: clean fitted basics, minimal graphics, quality fabrics, slim but not skinny cuts.</div>
+          <div>Fragrance: one signature scent. Recommendations: Sauvage EDT (powerhouse), Versace Eros, or Bleu de Chanel. Apply to pulse points, not clothes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glow-line"></div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">💧 Reducing Facial Puffiness (Evidence-Based)</div>
+      <div class="card-body" style="line-height:1.9">
+        <div><strong style="color:var(--accent)">What actually causes it:</strong> sodium intake, poor sleep, dehydration, alcohol (skip at your age)</div>
+        <div style="margin-top:0.5rem">Fix: reduce sodium (avoid packaged foods), sleep 8 hrs consistently, drink 3L water daily</div>
+        <div>Cold water face wash in the morning — reduces puffiness instantly</div>
+        <div>Chewing gum 10 min/day — tones masseter (jawline) slightly over months</div>
+        <div>Reduce body fat naturally through running — this reveals bone structure the most</div>
+        <div style="color:var(--accent);margin-top:0.5rem">The biggest face improvement: body fat + sleep. No gadget or product replaces these.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🧠 Confidence & Presence System</div>
+      <div class="card-body" style="line-height:1.9">
+        <div style="margin-bottom:0.3rem"><strong style="color:var(--accent)">Posture:</strong> chest open, shoulders back and down, chin parallel to floor, feet shoulder-width. Practice in mirror daily.</div>
+        <div style="margin-bottom:0.3rem"><strong style="color:var(--accent)">Eye contact:</strong> hold eye contact 3-4 seconds when speaking, break naturally. Don't stare, don't flee.</div>
+        <div style="margin-bottom:0.3rem"><strong style="color:var(--accent)">Voice:</strong> speak slower than you think you should. Breathe before answering. Low register.</div>
+        <div style="margin-bottom:0.3rem"><strong style="color:var(--accent)">Walk:</strong> heel-to-toe gait, purposeful, no looking at phone while walking.</div>
+        <div><strong style="color:var(--accent)">Smile:</strong> fix what you can — whitening strips (Colgate), flossing daily. Genuine smiles beat posed ones. The body you're building will make smiling natural.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ STARTUP ═══════════════════════════════════════ -->
+<section class="section" id="startup">
+  <div class="sec-title">STARTUP / AGENCY <span class="hl">ENGINE</span></div>
+  <div class="sec-sub">CLIENT WORK + WEB DEV + AI AUTOMATION</div>
+
+  <div class="callout" style="background:rgba(168,85,247,0.05);border-color:rgba(168,85,247,0.2)">
+    <div class="callout-title" style="color:var(--accent4)">⬡ Startup During 50 Days — The Right Frame</div>
+    You're in an unusual position: school break = time asset. But your primary mission these 50 days is foundation-building (academics, fitness, language). Startup work gets 90-120 minutes daily in the evening — treat it as a dedicated sprint, not scattered all-day work. Revenue is good. Learning is better. Systems that run without you are best.
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="sec-title" style="font-size:1.4rem">DAILY STARTUP <span class="hl">SPRINT</span></div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-title">7:30 PM — 90 Minute Sprint Structure</div>
+        <div style="font-size:0.8rem;line-height:1.9;color:var(--muted)">
+          <div style="display:flex;gap:0.8rem;padding:0.4rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--accent4);min-width:70px;font-family:'DM Mono',monospace;font-size:0.65rem">0-5 min</span><span>Review yesterday's tasks + define today's #1 deliverable</span></div>
+          <div style="display:flex;gap:0.8rem;padding:0.4rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--accent4);min-width:70px;font-family:'DM Mono',monospace;font-size:0.65rem">5-50 min</span><span>Deep work on primary deliverable (client editing, web dev, automation project)</span></div>
+          <div style="display:flex;gap:0.8rem;padding:0.4rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--accent4);min-width:70px;font-family:'DM Mono',monospace;font-size:0.65rem">50-60 min</span><span>Break + review output quality</span></div>
+          <div style="display:flex;gap:0.8rem;padding:0.4rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--accent4);min-width:70px;font-family:'DM Mono',monospace;font-size:0.65rem">60-85 min</span><span>Secondary task (learning, client comms, portfolio work)</span></div>
+          <div style="display:flex;gap:0.8rem;padding:0.4rem 0"><span style="color:var(--accent4);min-width:70px;font-family:'DM Mono',monospace;font-size:0.65rem">85-90 min</span><span>Log what was done. Tomorrow's single priority written down.</span></div>
+        </div>
+      </div>
+
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>🎬 Video Editing Client Work</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Set client expectations in writing: revisions, delivery timeline, file format</li>
+              <li>Batch similar tasks: all color grading in one session, all audio in another</li>
+              <li>Build a render queue — don't wait for renders, work on next project</li>
+              <li>Create template projects for recurring clients (saves 40% time)</li>
+              <li class="cyan">Rate increase strategy: after 3 successful deliveries, raise price by 25%</li>
+              <li class="orange">Only take clients that don't require back-and-forth more than 2 rounds of revision</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>🌐 Web Development</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Stack recommendation: HTML/CSS/JS → React → Next.js (in that progression)</li>
+              <li>Use Tailwind CSS for speed. Learn it deeply — it's industry standard now.</li>
+              <li>Deploy on Vercel or Netlify (free tier is enough for most client projects)</li>
+              <li>CMS: Sanity.io or Contentful for clients who want to edit their own content</li>
+              <li class="cyan">Portfolio focus: 3 high-quality projects > 10 mediocre ones</li>
+              <li>Study component: Build one thing new every week (not just client work)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="expand-block">
+        <div class="expand-header" onclick="toggleExpand(this)">
+          <h4>🤖 AI Automation Projects</h4>
+          <div class="expand-icon">+</div>
+        </div>
+        <div class="expand-body">
+          <div class="expand-inner">
+            <ul>
+              <li>Learn n8n or Make.com for no-code automation pipelines</li>
+              <li>OpenAI API integration: automate content drafts, email responses, social media</li>
+              <li>Sell automation as a service: most small businesses don't know what's possible</li>
+              <li class="cyan">50-day project idea: Build an AI-powered content repurposer for one client</li>
+              <li>Python basics for AI: learn pandas, requests, OpenAI SDK — 1 hour/week is enough</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-title" style="font-size:1.4rem">WEEKLY <span class="hl">TARGETS</span></div>
+      <table class="data-table" style="margin-bottom:1.5rem">
+        <tr><th>Week</th><th>Startup Focus</th><th>Goal</th></tr>
+        <tr><td>Week 1</td><td>Audit current clients, deliverables, contracts. Clean inbox.</td><td>Systems clear</td></tr>
+        <tr><td>Week 2</td><td>Ship 1 client deliverable. Start portfolio project.</td><td>1 delivery done</td></tr>
+        <tr><td>Week 3</td><td>Learn one new technical skill (AI API or Next.js feature).</td><td>Skill added</td></tr>
+        <tr><td>Week 4</td><td>Outreach to 3 potential new clients. Build case study.</td><td>3 prospects</td></tr>
+        <tr><td>Week 5</td><td>Ship automation mini-project. Add to portfolio.</td><td>Portfolio updated</td></tr>
+        <tr><td>Week 6</td><td>Revenue review. Identify highest ROI service. Double down.</td><td>Revenue tracked</td></tr>
+        <tr><td>Week 7</td><td>Plan next 30-day startup sprint. Systems documented.</td><td>Next sprint ready</td></tr>
+      </table>
+
+      <div class="card">
+        <div class="card-title">📵 Distraction Elimination (Startup Mode)</div>
+        <div class="card-body" style="line-height:1.9">
+          <div style="margin-bottom:0.3rem">Phone in another room during 90-min sprint. No exceptions.</div>
+          <div style="margin-bottom:0.3rem">Use Forest app or a simple timer. No task-switching once sprint begins.</div>
+          <div style="margin-bottom:0.3rem">No social media on work devices. WhatsApp replies only during designated windows (after 9 PM or at lunch).</div>
+          <div style="margin-bottom:0.3rem">Email only twice a day: 12 PM and 8 PM. Not reactive, proactive.</div>
+          <div style="color:var(--accent4)">Client communication: set response time expectations (24 hr turnaround). Professional = reliable, not instant.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ DISCIPLINE ═══════════════════════════════════════ -->
+<section class="section" id="discipline">
+  <div class="sec-title">DISCIPLINE <span class="hl">ARCHITECTURE</span></div>
+  <div class="sec-sub">DOPAMINE CONTROL + IDENTITY + MENTAL TOUGHNESS</div>
+
+  <div class="callout">
+    <div class="callout-title">⬡ The Neuroscience of Discipline</div>
+    Dopamine is not a reward chemical — it's an anticipation chemical. Every time you check your phone, you get a small dopamine hit from the anticipation of something interesting. This depletes your baseline dopamine, making real work (which has delayed rewards) feel impossibly boring. Dopamine detox doesn't mean no pleasure — it means recalibrating your reward system so that reading, running, and deep work feel stimulating again. Takes 5-7 days of lower stimulation to reset.
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="sec-title" style="font-size:1.4rem">PHONE <span class="hl">PROTOCOL</span></div>
+      <div class="rule-block">
+        <div class="rule-num">1</div>
+        <div class="rule-text"><strong>Phone never in bedroom after 10 PM</strong><p>Charges outside. Full stop. Blue light and social media before sleep destroy melatonin and sleep quality. Non-negotiable.</p></div>
+      </div>
+      <div class="rule-block">
+        <div class="rule-num">2</div>
+        <div class="rule-text"><strong>No phone for first 30 min after waking</strong><p>Your brain is in its most plastic, creative state in the morning. Don't inject it with others' content before your own thoughts form.</p></div>
+      </div>
+      <div class="rule-block">
+        <div class="rule-num">3</div>
+        <div class="rule-text"><strong>Social media: 1 designated window (max 30 min)</strong><p>After 8:30 PM only. Use a timer. Greyscale mode + remove apps from home screen. Use in browser instead of apps.</p></div>
+      </div>
+      <div class="rule-block">
+        <div class="rule-num">4</div>
+        <div class="rule-text"><strong>Delete or grey-out entertainment apps</strong><p>YouTube, Instagram, Reels — if they're on your home screen, you will click them automatically. Remove the trigger.</p></div>
+      </div>
+      <div class="rule-block">
+        <div class="rule-num">5</div>
+        <div class="rule-text"><strong>Phone on silent during all deep work blocks</strong><p>Not vibrate. Silent. One notification disruption costs 23 minutes of focus recovery (Gloria Mark, UC Irvine research).</p></div>
+      </div>
+
+      <div class="sec-title" style="font-size:1.4rem;margin-top:1.5rem">IDENTITY <span class="hl">BUILDING</span></div>
+      <div class="card">
+        <div class="card-title">The "Vote" System</div>
+        <div class="card-body" style="line-height:1.9">
+          <p style="margin-bottom:0.8rem">Every action is a vote for the type of person you are. Atomic Habits framework applied:</p>
+          <div style="margin-bottom:0.3rem"><span class="tag tag-green" style="margin-right:0.6rem">→</span>You go for a run → you vote for "I am someone who runs"</div>
+          <div style="margin-bottom:0.3rem"><span class="tag tag-green" style="margin-right:0.6rem">→</span>You do your Italian → you vote for "I am a polyglot"</div>
+          <div style="margin-bottom:0.3rem"><span class="tag tag-green" style="margin-right:0.6rem">→</span>You ship client work → you vote for "I am a founder"</div>
+          <div style="margin-bottom:0.3rem"><span class="tag tag-orange" style="margin-right:0.6rem">→</span>You skip for short-form video → you vote against all of these</div>
+          <div style="margin-top:0.8rem;color:var(--accent)">After 50 days of consistent votes, the identity is cemented. You no longer need to force discipline — you act from character.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-title" style="font-size:1.4rem">WHEN MOTIVATION <span class="hl">DIES</span></div>
+      <div class="callout orange">
+        <div class="callout-title">⬡ The Hard Truth</div>
+        Motivation is a visitor. It shows up randomly and leaves without warning. Discipline is infrastructure — it works whether motivation shows up or not. On low-motivation days, you don't ask "do I feel like it?" You ask "what's the minimum viable version of today?"
+      </div>
+
+      <div class="rule-block" style="border-left-color:var(--accent3)">
+        <div class="rule-num" style="color:var(--accent3)">1</div>
+        <div class="rule-text"><strong>The Minimum Effective Dose Protocol</strong><p>On dead days: run 2 km (not 6), do 10 min Italian (not 45), do 1 problem set (not 3). Show up at 20% rather than not showing up at all. Momentum is everything.</p></div>
+      </div>
+      <div class="rule-block" style="border-left-color:var(--accent3)">
+        <div class="rule-num" style="color:var(--accent3)">2</div>
+        <div class="rule-text"><strong>The 5-Minute Rule</strong><p>Tell yourself you'll just study/run/work for 5 minutes. You can stop after. 90% of the time, you continue. Starting is the hardest part. After 5 minutes, inertia takes over.</p></div>
+      </div>
+      <div class="rule-block" style="border-left-color:var(--accent3)">
+        <div class="rule-num" style="color:var(--accent3)">3</div>
+        <div class="rule-text"><strong>The "Never Miss Twice" Rule</strong><p>Missing one day is an accident. Missing two days is starting a new habit. If you miss, the next day is non-negotiable. No self-pity, no extended recovery — just return.</p></div>
+      </div>
+      <div class="rule-block" style="border-left-color:var(--accent3)">
+        <div class="rule-num" style="color:var(--accent3)">4</div>
+        <div class="rule-text"><strong>Environment Before Willpower</strong><p>Set out running shoes at night. Books on desk. Phone in another room. Design your environment so the right action is the easy action. Willpower is finite — environment is permanent.</p></div>
+      </div>
+      <div class="rule-block" style="border-left-color:var(--accent3)">
+        <div class="rule-num" style="color:var(--accent3)">5</div>
+        <div class="rule-text"><strong>Emergency Recovery Day Protocol</strong><p>Every 10 days, one lower-intensity day is permitted (not encouraged). Sleep in till 7. Run 2 km only. Study 2 hours max. One luxury meal. Startup off. This is built into the system.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ TRACKERS ═══════════════════════════════════════ -->
+<section class="section" id="trackers">
+  <div class="sec-title">HABIT <span class="hl">TRACKERS</span></div>
+  <div class="sec-sub">WEEKLY HABIT DASHBOARD — CLICK TO MARK COMPLETE</div>
+
+  <div class="card" style="margin-bottom:1.5rem;padding:1.5rem 1rem;overflow-x:auto">
+    <div class="sec-title" style="font-size:1.2rem;margin-bottom:1rem">CORE HABITS — THIS WEEK <span class="hl">▣</span></div>
+    <div class="habit-grid" id="habitGrid"></div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:1.5rem">
+    <div class="card">
+      <div class="card-title">💧 HYDRATION TRACKER (Today)</div>
+      <p style="font-size:0.72rem;color:var(--muted);margin-bottom:0.8rem;font-family:'DM Mono',monospace">Each dot = 250ml. Target: 12 dots = 3 litres</p>
+      <div class="tracker-row">
+        <div class="tracker-icon">💧</div>
+        <div class="tracker-label">Water</div>
+        <div class="tracker-dots" id="waterDots"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">😴 SLEEP TRACKER (This Week)</div>
+      <p style="font-size:0.72rem;color:var(--muted);margin-bottom:0.8rem;font-family:'DM Mono',monospace">Each dot = 1 hour. Target: 8 per night</p>
+      <div id="sleepTracker"></div>
+    </div>
+  </div>
+
+  <div class="sec-title" style="font-size:1.4rem">WEEKLY RESET <span class="hl">TEMPLATE</span></div>
+  <div class="sec-sub">EVERY SUNDAY — 30 MINUTE AUDIT</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">📊 Sunday Review Checklist</div>
+      <div class="checklist-item" data-id="sun_0" onclick="togglePersistCheck(this,'sun_0')">
+        <div class="check-box"></div><div class="check-text">Count completed habits from habit tracker (be honest)</div>
+      </div>
+      <div class="checklist-item" data-id="sun_1" onclick="togglePersistCheck(this,'sun_1')">
+        <div class="check-box"></div><div class="check-text">Total km run this week (write in log)</div>
+      </div>
+      <div class="checklist-item" data-id="sun_2" onclick="togglePersistCheck(this,'sun_2')">
+        <div class="check-box"></div><div class="check-text">SAT: which question types am I still missing?</div>
+      </div>
+      <div class="checklist-item" data-id="sun_3" onclick="togglePersistCheck(this,'sun_3')">
+        <div class="check-box"></div><div class="check-text">CBSE: which chapters did I cover? Error log reviewed?</div>
+      </div>
+      <div class="checklist-item" data-id="sun_4" onclick="togglePersistCheck(this,'sun_4')">
+        <div class="check-box"></div><div class="check-text">Italian: total words learned this week?</div>
+      </div>
+      <div class="checklist-item" data-id="sun_5" onclick="togglePersistCheck(this,'sun_5')">
+        <div class="check-box"></div><div class="check-text">Startup: deliverable shipped? Revenue tracked?</div>
+      </div>
+      <div class="checklist-item" data-id="sun_6" onclick="togglePersistCheck(this,'sun_6')">
+        <div class="check-box"></div><div class="check-text">Write 3 wins + 1 thing to fix next week</div>
+      </div>
+      <div class="checklist-item" data-id="sun_7" onclick="togglePersistCheck(this,'sun_7')">
+        <div class="check-box"></div><div class="check-text">Plan next week's #1 priority per domain</div>
+      </div>
+      <div class="checklist-item" data-id="sun_8" onclick="togglePersistCheck(this,'sun_8')">
+        <div class="check-box"></div><div class="check-text">Emotional check: how do I feel? If burnt out → Recovery Day</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🏃 Running Log (This Week)</div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <tr><th>Day</th><th>Distance</th><th>Type</th><th>Feel</th></tr>
+          <tr><td>Mon</td><td style="color:var(--text)"><input type="text" id="run_mon_dist" placeholder="—" style="width:60px;background:transparent;border:none;color:var(--text);font-family:'DM Mono',monospace;font-size:0.72rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_mon_type" placeholder="Easy" style="width:60px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_mon_feel" placeholder="😐" style="width:40px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td></tr>
+          <tr><td>Tue</td><td><input type="text" id="run_tue_dist" placeholder="—" style="width:60px;background:transparent;border:none;color:var(--text);font-family:'DM Mono',monospace;font-size:0.72rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_tue_type" placeholder="Easy" style="width:60px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_tue_feel" placeholder="😐" style="width:40px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td></tr>
+          <tr><td>Wed</td><td><input type="text" id="run_wed_dist" placeholder="—" style="width:60px;background:transparent;border:none;color:var(--text);font-family:'DM Mono',monospace;font-size:0.72rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_wed_type" placeholder="Tempo" style="width:60px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_wed_feel" placeholder="😐" style="width:40px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td></tr>
+          <tr><td>Thu</td><td><input type="text" id="run_thu_dist" placeholder="—" style="width:60px;background:transparent;border:none;color:var(--text);font-family:'DM Mono',monospace;font-size:0.72rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_thu_type" placeholder="Easy" style="width:60px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_thu_feel" placeholder="😐" style="width:40px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td></tr>
+          <tr><td>Fri</td><td><input type="text" id="run_fri_dist" placeholder="—" style="width:60px;background:transparent;border:none;color:var(--text);font-family:'DM Mono',monospace;font-size:0.72rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_fri_type" placeholder="Easy" style="width:60px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_fri_feel" placeholder="😐" style="width:40px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td></tr>
+          <tr><td>Sat</td><td><input type="text" id="run_sat_dist" placeholder="—" style="width:60px;background:transparent;border:none;color:var(--text);font-family:'DM Mono',monospace;font-size:0.72rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_sat_type" placeholder="Easy" style="width:60px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_sat_feel" placeholder="😐" style="width:40px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td></tr>
+          <tr><td>Sun</td><td><input type="text" id="run_sun_dist" placeholder="—" style="width:60px;background:transparent;border:none;color:var(--text);font-family:'DM Mono',monospace;font-size:0.72rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_sun_type" placeholder="Long" style="width:60px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td><td><input type="text" id="run_sun_feel" placeholder="😐" style="width:40px;background:transparent;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:0.7rem;outline:none" oninput="saveRunLog()"></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ RULES ═══════════════════════════════════════ -->
+<section class="section" id="rules">
+  <div class="sec-title">NON-NEGOTIABLE <span class="hl">RULES</span></div>
+  <div class="sec-sub">THE OPERATING PRINCIPLES — THESE DON'T MOVE</div>
+
+  <div class="callout">
+    <div class="callout-title">⬡ Why Rules Beat Decisions</div>
+    Every decision you make depletes mental energy. Pre-made rules eliminate decision fatigue. When you don't decide whether to check your phone — you just follow the rule. When you don't decide whether to run today — the rule runs you. This is how elite people operate: not through Herculean willpower, but through systems that make the right action automatic.
+  </div>
+
+  <div class="grid-2" style="margin-bottom:2rem">
+    <div>
+      <div class="rule-block"><div class="rule-num">01</div><div class="rule-text"><strong>Sleep is structural, not optional</strong><p>10:30 PM lights out. 5:45 AM alarm. Adjust by 30 min max. Sleep debt compounds and destroys cognitive function, hormones, skin, and recovery. No exceptions for social events during these 50 days.</p></div></div>
+      <div class="rule-block"><div class="rule-num">02</div><div class="rule-text"><strong>Run first, think later</strong><p>The morning run happens before deep work. It primes BDNF (Brain-Derived Neurotrophic Factor) — the brain's growth hormone. Running before studying improves learning retention by 20% (Harvard studies). This sequence is not flexible.</p></div></div>
+      <div class="rule-block"><div class="rule-num">03</div><div class="rule-text"><strong>No ultra-processed food Monday–Friday</strong><p>Junk food causes inflammation, crashes energy 2 hours after consumption, and destroys skin quality. Weekends: one cheat meal permitted. Monday–Friday is sacred nutrition territory.</p></div></div>
+      <div class="rule-block"><div class="rule-num">04</div><div class="rule-text"><strong>3 litres of water daily</strong><p>Put a 1L bottle on your desk each morning. Finish before 1 PM. Refill. Finish again before 6 PM. Refill. Final litre by 9 PM. Track it. Dehydration = brain fog, fatigue, skin issues.</p></div></div>
+      <div class="rule-block"><div class="rule-num">05</div><div class="rule-text"><strong>One Italian lesson every single day</strong><p>This one habit is the difference between B1 and A2 in 50 days. It takes 15 minutes minimum. There is no day too busy for 15 minutes of Italian. Language learning compounds — missing 3 days costs you 7 days of progress.</p></div></div>
+      <div class="rule-block"><div class="rule-num">06</div><div class="rule-text"><strong>Study with active recall, not passive reading</strong><p>If you are reading notes and highlighting, you are not studying — you are performing studying. Close the book, take out a blank page, write what you know. Everything else is time well-wasted.</p></div></div>
+    </div>
+    <div>
+      <div class="rule-block"><div class="rule-num">07</div><div class="rule-text"><strong>Phone not in room during study blocks</strong><p>Not face-down. Not on silent. Not in pocket. In another room. The mere presence of a smartphone on a desk reduces available cognitive capacity, even if unused (Adrian Ward, UT Austin).</p></div></div>
+      <div class="rule-block"><div class="rule-num">08</div><div class="rule-text"><strong>Dress every day like you mean it</strong><p>Your appearance signals your intent to your own subconscious. You perform better when you look better. Wearing proper clothes at home during work sessions is not vanity — it's psychology.</p></div></div>
+      <div class="rule-block"><div class="rule-num">09</div><div class="rule-text"><strong>Strength train 3x/week minimum</strong><p>Running makes you lean. Lifting makes you look athletic. You need both. Three sessions per week for 50 days will produce visible results when combined with running and proper nutrition.</p></div></div>
+      <div class="rule-block"><div class="rule-num">10</div><div class="rule-text"><strong>Never miss a Sunday Reset</strong><p>Every Sunday: review week, log progress, plan next week's priorities. This takes 30 minutes and prevents the drift that kills systems. It's the difference between intentional progress and random activity.</p></div></div>
+      <div class="rule-block"><div class="rule-num">11</div><div class="rule-text"><strong>Be present at tuition, not just physically present</strong><p>Pre-read 15 min before tuition. Sit in front if possible. Ask at least one question per session. Write structured notes (not transcription — synthesis). Review notes that evening.</p></div></div>
+      <div class="rule-block"><div class="rule-num">12</div><div class="rule-text"><strong>No comparison. No flexing. Just work.</strong><p>Comparing your day 1 to someone else's day 500 is a cognitive trap. Posting every achievement is a dopamine substitute for actual achievement. Head down. Build. The results will be self-evident.</p></div></div>
+    </div>
+  </div>
+
+  <div class="glow-line"></div>
+
+  <div class="sec-title">EMERGENCY RECOVERY <span class="hl">DAY PROTOCOL</span></div>
+  <div class="sec-sub">WHEN BURNOUT IS DETECTED — ACTIVATE THIS</div>
+
+  <div class="callout orange">
+    <div class="callout-title">⬡ Burnout Detection Signals</div>
+    Activate Recovery Day if: you've missed more than 2 consecutive days across multiple systems, you feel physical exhaustion that doesn't respond to normal sleep, you feel genuine dread (not just laziness) at your routine, you've had 3+ consecutive poor-quality nights, or your resting heart rate is elevated by 10+ BPM.
+  </div>
+
+  <div class="grid-3" style="margin-bottom:2rem">
+    <div class="card">
+      <div class="card-title">😴 Recovery Day Morning</div>
+      <div class="card-body" style="line-height:1.9">
+        <div>Wake at 7-7:30 AM (no 5:45 alarm)</div>
+        <div>Slow breakfast — no rushing</div>
+        <div>Gentle 20-30 min walk (not a run)</div>
+        <div>No deep work before 10 AM</div>
+        <div>Light Italian review only (15 min)</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">☀️ Recovery Day Afternoon</div>
+      <div class="card-body" style="line-height:1.9">
+        <div>2 hours light study maximum (reading mode, not problem sets)</div>
+        <div>Attend tuition as normal — structured environment is stabilizing</div>
+        <div>Proper nourishing meal</div>
+        <div>20 min complete rest (no screens)</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🌙 Recovery Day Evening</div>
+      <div class="card-body" style="line-height:1.9">
+        <div>No startup work (full off)</div>
+        <div>No strength training — mobility or yoga only</div>
+        <div>Journal: what caused the burnout? What needs to change?</div>
+        <div>Sleep early: 9:30-10 PM</div>
+        <div>Next morning: full restart. No guilt.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glow-line"></div>
+
+  <div class="sec-title">50-DAY END <span class="hl">TRANSFORMATION</span></div>
+  <div class="sec-sub">WHAT SUCCESS LOOKS LIKE AFTER 50 DAYS — REALISTIC EXPECTATIONS</div>
+
+  <div class="final-card">
+    <h2>WHAT YOU'VE BUILT</h2>
+    <p style="color:var(--muted);max-width:700px;margin:0 auto 2rem;line-height:1.8">These aren't aspirations. They are outcomes of 50 days of consistent execution of the systems above. Not perfect execution — consistent execution.</p>
+    <div class="grid-2" style="text-align:left;max-width:900px;margin:0 auto">
+      <div class="card card-accent">
+        <div class="card-title" style="color:var(--accent)">🎓 Academic</div>
+        <div class="card-body" style="line-height:1.9">
+          <div>Complete CBSE syllabus revised once, weak topics twice</div>
+          <div>SAT practice score: 1420-1500 range (from your baseline)</div>
+          <div>Tuition fully leveraged — not just attended</div>
+          <div>PYQ practice covering 2015-2024 for key topics</div>
+          <div style="color:var(--accent);margin-top:0.5rem">Board exams: you will enter confident, not desperate</div>
+        </div>
+      </div>
+      <div class="card card-accent2">
+        <div class="card-title" style="color:var(--accent2)">🇮🇹 Italian</div>
+        <div class="card-body" style="line-height:1.9">
+          <div>1000+ vocabulary words in active Anki deck</div>
+          <div>Can handle present, past, future tense conversation</div>
+          <div>Self-introduction and daily topics: fluent</div>
+          <div>Reading comprehension at A2-B1 level</div>
+          <div style="color:var(--accent2);margin-top:0.5rem">Solid A2 locked, strong B1 foundation — continue 60 more days for full B1</div>
+        </div>
+      </div>
+      <div class="card card-accent3">
+        <div class="card-title" style="color:var(--accent3)">🏃 Fitness</div>
+        <div class="card-body" style="line-height:1.9">
+          <div>Running 12-15 km comfortably (from your starting point)</div>
+          <div>Aerobic base that makes 5 km feel easy</div>
+          <div>Visible posture improvement</div>
+          <div>3x/week strength training habit locked in</div>
+          <div>Leaner face, better cardiovascular fitness, elevated energy baseline</div>
+          <div style="color:var(--accent3);margin-top:0.5rem">Body: noticeably different. Confidence: significantly higher.</div>
+        </div>
+      </div>
+      <div class="card card-accent4">
+        <div class="card-title" style="color:var(--accent4)">⚡ Startup + Mindset</div>
+        <div class="card-body" style="line-height:1.9">
+          <div>90-min daily deep work habit fully installed</div>
+          <div>Client work delivered, portfolio updated</div>
+          <div>New technical skill added (AI automation or framework)</div>
+          <div>Phone discipline: you check it on your terms, not its</div>
+          <div>Identity: you have 50 days of evidence that you are who you say you are</div>
+          <div style="color:var(--accent4);margin-top:0.5rem">This is the most durable outcome. Identity changes everything that follows.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(200,255,0,0.1)">
+      <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.2em;margin-bottom:0.8rem">FINAL DIRECTIVE</div>
+      <p style="color:var(--text);font-size:1rem;line-height:1.8;max-width:700px;margin:0 auto">
+        You will not feel like it every day. The system doesn't require you to feel like it. It requires you to execute it. In 50 days, you won't just have better grades, better Italian, or a better physique. You will have evidence — from your own life — that you are someone capable of designing and executing at a high level. That evidence is more valuable than any single achievement. Take it seriously.
+      </p>
+      <div style="margin-top:1.5rem;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.2em;color:var(--accent)">RAGHVENDRA OS — INITIALIZED. EXECUTE.</div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// STORAGE KEY PREFIX
+// ═══════════════════════════════════════════════════════
+const S = 'raghvOS_';
+function ls(key, val) {
+  if (val === undefined) { try { return JSON.parse(localStorage.getItem(S+key)); } catch(e) { return null; } }
+  localStorage.setItem(S+key, JSON.stringify(val));
+}
+
+// ═══════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'"+id+"'")) b.classList.add('active');
+  });
+  setTimeout(animateProgressBars, 100);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════════════════
+// PROGRESS BARS (weekly/manual — persistent)
+// ═══════════════════════════════════════════════════════
+function animateProgressBars() {
+  ['p1','p2','p3','p4','p5'].forEach(id => {
+    const bar = document.getElementById(id);
+    const pctEl = document.getElementById(id+'pct');
+    const saved = ls('progress_'+id) || 0;
+    bar.dataset.target = saved;
+    bar.style.width = saved + '%';
+    pctEl.textContent = saved + '%';
+  });
+}
+
+function updateProgress(barId, pctId, val) {
+  if (val === null || val === '') return;
+  const num = Math.max(0, Math.min(100, parseInt(val) || 0));
+  const bar = document.getElementById(barId);
+  const pct = document.getElementById(pctId);
+  bar.dataset.target = num;
+  bar.style.width = num + '%';
+  pct.textContent = num + '%';
+  ls('progress_'+barId, num);
+}
+
+// ═══════════════════════════════════════════════════════
+// DAY COUNTER — persists and advances properly
+// ═══════════════════════════════════════════════════════
+let currentDay = ls('currentDay') || 1;
+
+function updateDayDisplay() {
+  const d = Math.max(1, Math.min(50, currentDay));
+  document.getElementById('dayCount').textContent = d;
+  document.getElementById('todayDayLabel').textContent = d;
+  updateDailyProgress();
+}
+
+function changeDay(dir) {
+  currentDay = Math.max(1, Math.min(50, currentDay + dir));
+  ls('currentDay', currentDay);
+  updateDayDisplay();
+  restoreAllPersistChecks();
+}
+
+// "Complete Day" button — marks current day done and advances
+function advanceDay() {
+  if (currentDay >= 50) {
+    alert('🎉 You completed all 50 days! Raghvendra OS mission accomplished.');
+    return;
+  }
+  // Mark all today's daily habits as attempted
+  const day = currentDay;
+  const habitState = ls('habitDay_'+day) || Array(habits.length).fill(false);
+  ls('habitDay_'+day, habitState);
+  currentDay = Math.min(50, currentDay + 1);
+  ls('currentDay', currentDay);
+  updateDayDisplay();
+  restoreAllPersistChecks();
+}
+
+// ═══════════════════════════════════════════════════════
+// DAILY PROGRESS — based on today's habit ticks + daily checklists
+// ═══════════════════════════════════════════════════════
+
+// The "daily tasks" we track for progress:
+// 8 core habits (from habit tracker, current day's column = today in week)
+// 6 morning + 6 night checklist items
+const DAILY_TASK_IDS = [
+  'morning_0','morning_1','morning_2','morning_3','morning_4','morning_5',
+  'night_0','night_1','night_2','night_3','night_4','night_5'
+];
+// Also count today's habit grid column
+
+function updateDailyProgress() {
+  const day = currentDay;
+  // Count morning/night checklist completed for today
+  let completed = 0;
+  let total = DAILY_TASK_IDS.length + habits.length; // 12 + 8 = 20 tasks per day
+
+  DAILY_TASK_IDS.forEach(id => {
+    const state = ls('check_day'+day+'_'+id);
+    if (state === true) completed++;
+  });
+
+  // Count habit grid for today (today = column based on day within current week)
+  const dayOfWeek = (day - 1) % 7; // 0=Mon,...,6=Sun
+  habits.forEach((h, hi) => {
+    const row = ls('habit_'+hi) || Array(7).fill(false);
+    if (row[dayOfWeek]) completed++;
+  });
+
+  const pct = Math.round((completed / total) * 100);
+  document.getElementById('dailyProgressPct').textContent = pct + '%';
+  document.getElementById('dailyBarFill').style.width = pct + '%';
+  document.getElementById('dailyTasksCount').textContent = completed + ' / ' + total + ' tasks completed today';
+}
+
+// ═══════════════════════════════════════════════════════
+// PERSISTENT CHECKLIST — keyed by day + item id
+// ═══════════════════════════════════════════════════════
+function togglePersistCheck(item, id) {
+  const day = currentDay;
+  const key = 'check_day'+day+'_'+id;
+  const isChecked = item.classList.contains('checked');
+  item.classList.toggle('checked', !isChecked);
+  ls(key, !isChecked);
+  updateDailyProgress();
+}
+
+// Some checklists are NOT day-specific (B1 goals, Sunday review — persistent globally)
+const GLOBAL_CHECK_IDS = ['b1_0','b1_1','b1_2','b1_3','b1_4','b1_5','sun_0','sun_1','sun_2','sun_3','sun_4','sun_5','sun_6','sun_7','sun_8'];
+
+function togglePersistCheck(item, id) {
+  const day = currentDay;
+  let key;
+  if (GLOBAL_CHECK_IDS.includes(id)) {
+    key = 'check_global_'+id;
+  } else {
+    key = 'check_day'+day+'_'+id;
+  }
+  const isChecked = item.classList.contains('checked');
+  item.classList.toggle('checked', !isChecked);
+  ls(key, !isChecked);
+  updateDailyProgress();
+}
+
+function restoreAllPersistChecks() {
+  const day = currentDay;
+  document.querySelectorAll('.checklist-item[data-id]').forEach(item => {
+    const id = item.getAttribute('data-id');
+    let key;
+    if (GLOBAL_CHECK_IDS.includes(id)) {
+      key = 'check_global_'+id;
+    } else {
+      key = 'check_day'+day+'_'+id;
+    }
+    const state = ls(key);
+    if (state === true) {
+      item.classList.add('checked');
+    } else {
+      item.classList.remove('checked');
+    }
+  });
+  updateDailyProgress();
+}
+
+// ═══════════════════════════════════════════════════════
+// EXPAND BLOCKS
+// ═══════════════════════════════════════════════════════
+function toggleExpand(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.expand-icon');
+  body.classList.toggle('open');
+  icon.classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════════════════
+// HABIT TRACKER — fully persistent
+// ═══════════════════════════════════════════════════════
+const habits = [
+  { name: '🌅 Morning Run', color: 'green' },
+  { name: '📐 Study Block 1', color: 'cyan' },
+  { name: '📖 Study Block 2', color: 'cyan' },
+  { name: '🇮🇹 Italian (15m+)', color: 'purple' },
+  { name: '💪 Strength/Mobility', color: 'orange' },
+  { name: '🌙 Night Routine', color: 'green' },
+  { name: '📵 Phone Protocol', color: 'purple' },
+  { name: '💧 3L Water', color: 'cyan' },
+];
+const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const colorMap = { green: '', cyan: 'cyan', orange: 'orange', purple: 'purple' };
+
+function buildHabitGrid() {
+  const grid = document.getElementById('habitGrid');
+  grid.innerHTML = '<div class="habit-header"></div>' +
+    days.map(d => `<div class="habit-header">${d}</div>`).join('');
+  habits.forEach((h, hi) => {
+    const savedRow = ls('habit_'+hi) || Array(7).fill(false);
+    const c = colorMap[h.color];
+    grid.innerHTML += `<div class="habit-name">${h.name}</div>` +
+      Array.from({length: 7}, (_, di) => {
+        const done = savedRow[di];
+        return `<div class="habit-cell${done ? ' done'+(c?' '+c:'') : ''}" 
+          data-habit="${hi}" data-day="${di}" 
+          onclick="toggleHabit(this, ${hi}, ${di})"></div>`;
+      }).join('');
+  });
+}
+
+function toggleHabit(cell, hi, di) {
+  const isDone = cell.classList.contains('done');
+  const c = colorMap[habits[hi].color];
+  cell.classList.toggle('done', !isDone);
+  if (!isDone && c) cell.classList.add(c);
+  else if (isDone && c) cell.classList.remove(c);
+  const row = ls('habit_'+hi) || Array(7).fill(false);
+  row[di] = !isDone;
+  ls('habit_'+hi, row);
+  updateDailyProgress();
+}
+
+buildHabitGrid();
+
+// ═══════════════════════════════════════════════════════
+// WATER TRACKER — persistent per day
+// ═══════════════════════════════════════════════════════
+function buildWaterDots() {
+  const container = document.getElementById('waterDots');
+  const day = currentDay;
+  const saved = ls('water_day'+day) || Array(12).fill(false);
+  container.innerHTML = '';
+  for (let i = 0; i < 12; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'tracker-dot' + (saved[i] ? ' filled water' : '');
+    dot.onclick = () => {
+      const newSaved = ls('water_day'+day) || Array(12).fill(false);
+      newSaved[i] = !dot.classList.contains('filled');
+      dot.classList.toggle('filled', newSaved[i]);
+      dot.classList.toggle('water', newSaved[i]);
+      ls('water_day'+day, newSaved);
+    };
+    container.appendChild(dot);
+  }
+}
+buildWaterDots();
+
+// ═══════════════════════════════════════════════════════
+// SLEEP TRACKER — persistent per week
+// ═══════════════════════════════════════════════════════
+function buildSleepTracker() {
+  const container = document.getElementById('sleepTracker');
+  const dayNames = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const weekNum = Math.ceil(currentDay / 7);
+  const saved = ls('sleep_week'+weekNum) || Array(7).fill(0);
+  container.innerHTML = dayNames.map((d, di) =>
+    `<div class="tracker-row" style="margin-bottom:0.4rem">
+      <div class="tracker-icon" style="font-size:0.7rem;width:28px">${d}</div>
+      <div class="tracker-dots">
+        ${Array.from({length: 9}, (_, i) =>
+          `<div class="tracker-dot${i < saved[di] ? ' filled sleep' : ''}" 
+            onclick="toggleSleep(this, ${di}, ${i}, ${weekNum})"></div>`
+        ).join('')}
+      </div>
+    </div>`
+  ).join('');
+}
+
+function toggleSleep(dot, di, hi, weekNum) {
+  const saved = ls('sleep_week'+weekNum) || Array(7).fill(0);
+  saved[di] = hi + 1;
+  ls('sleep_week'+weekNum, saved);
+  const row = dot.closest('.tracker-row');
+  row.querySelectorAll('.tracker-dot').forEach((d, i) => {
+    d.classList.toggle('filled', i <= hi);
+    d.classList.toggle('sleep', i <= hi);
+  });
+}
+
+buildSleepTracker();
+
+// ═══════════════════════════════════════════════════════
+// RUNNING LOG — persistent
+// ═══════════════════════════════════════════════════════
+function saveRunLog() {
+  const days = ['mon','tue','wed','thu','fri','sat','sun'];
+  const data = {};
+  days.forEach(d => {
+    data[d] = {
+      dist: document.getElementById('run_'+d+'_dist')?.value || '',
+      type: document.getElementById('run_'+d+'_type')?.value || '',
+      feel: document.getElementById('run_'+d+'_feel')?.value || ''
+    };
+  });
+  const weekNum = Math.ceil(currentDay / 7);
+  ls('runlog_week'+weekNum, data);
+}
+
+function loadRunLog() {
+  const weekNum = Math.ceil(currentDay / 7);
+  const data = ls('runlog_week'+weekNum);
+  if (!data) return;
+  const days = ['mon','tue','wed','thu','fri','sat','sun'];
+  days.forEach(d => {
+    if (data[d]) {
+      const distEl = document.getElementById('run_'+d+'_dist');
+      const typeEl = document.getElementById('run_'+d+'_type');
+      const feelEl = document.getElementById('run_'+d+'_feel');
+      if (distEl) distEl.value = data[d].dist || '';
+      if (typeEl) typeEl.value = data[d].type || '';
+      if (feelEl) feelEl.value = data[d].feel || '';
+    }
+  });
+}
+loadRunLog();
+
+// ═══════════════════════════════════════════════════════
+// WEEK MILESTONES
+// ═══════════════════════════════════════════════════════
+const weekData = {
+  1: {
+    title: 'Week 1 — Installation (Days 1-7)',
+    milestones: [
+      { day: '1', title: 'SAT Diagnostic Test (full, timed)', detail: 'Before any prep — establishes your baseline. Every subsequent test is measured against this. Be honest with timing.' },
+      { day: '2', title: 'Morning routine locked. First run completed.', detail: "Even 2-3 km. The habit is more important than the distance. Capture time, don't judge pace." },
+      { day: '3', title: 'Anki decks set up: Italian + CBSE Formulas', detail: 'Set up your spaced repetition system on Day 3. Add 20 Italian words + 10 physics formulas.' },
+      { day: '5', title: 'Chapter 1 completed in Physics and Maths', detail: 'First pass with active recall notes. Not perfect, not exhaustive. Just through.' },
+      { day: '7', title: 'First Sunday Reset. Habit audit. Week 2 planned.', detail: "Honest self-assessment. What ran smoothly? What failed? Don't skip this." },
+    ]
+  },
+  2: {
+    title: 'Week 2 — Acceleration (Days 8-14)',
+    milestones: [
+      { day: '8', title: 'Italian: A1 grammar complete. 100 words in Anki.', detail: 'Presente indicativo of essere and avere: locked. Numbers, days, months: memorized.' },
+      { day: '10', title: 'First CBSE PYQ session — Physics Electrostatics', detail: 'Do 10 past paper questions on your completed chapters. Log every error.' },
+      { day: '12', title: 'SAT Reading: first timed section drill (27 questions)', detail: 'Focus on Reading/Writing module. No Math yet — identify your actual RW gaps.' },
+      { day: '14', title: "Running: first 5 km+ run. First week's strength sessions done.", detail: "If you've been running 3-4 km, push to 5 km this day. Slow pace is fine." },
+    ]
+  },
+  3: {
+    title: 'Week 3 — Push (Days 15-21)',
+    milestones: [
+      { day: '15', title: 'First full SAT Practice Test #2', detail: 'Timed, official. Score recorded. Error log filled same day. Identify top 3 mistake categories.' },
+      { day: '17', title: 'Italian Passato Prossimo: working knowledge', detail: 'Can form sentences about what happened yesterday. 200+ words in Anki.' },
+      { day: '19', title: 'CBSE: Chemistry organic chapter started (Haloalkanes)', detail: "Organic needs early investment — it builds on itself. Don't delay." },
+      { day: '21', title: 'First Tempo Run + Week 3 Sunday Reset', detail: 'Add first tempo run (20 min) this week. Sunday Reset includes first progress photo (optional) for physique tracking.' },
+    ]
+  },
+  4: {
+    title: 'Week 4 — Intensification Begins (Days 22-28)',
+    milestones: [
+      { day: '22', title: 'SAT Math: all algebra and advanced math topics covered', detail: 'College Panda or Bluebook drills completed for these sections.' },
+      { day: '25', title: 'Italian: reading a simple Italian text with 70%+ comprehension', detail: 'Use a graded reader or simple Wikipedia article in Italian. Highlight unknown words.' },
+      { day: '28', title: 'CBSE: Physics and Maths revision round 1 complete', detail: "Not perfectly — thoroughly. All major chapters read, notes made, PYQs started." },
+    ]
+  },
+  5: {
+    title: 'Week 5 — Peak Load (Days 29-35)',
+    milestones: [
+      { day: '30', title: 'Midpoint check. Honest audit across all systems.', detail: "Compare Day 30 reality to Day 30 plan. Adjust intensity if needed. This is not failure — it's calibration." },
+      { day: '32', title: 'SAT Practice Test #3. Target: 1400+', detail: 'By now you should see significant improvement. If not, error log review is mandatory this week.' },
+      { day: '35', title: 'Running: 10 km completed for the first time.', detail: 'This is a significant milestone. Easy pace. No time pressure. Celebrate by eating well and resting.' },
+    ]
+  },
+  6: {
+    title: 'Week 6 — Deep Work (Days 36-42)',
+    milestones: [
+      { day: '38', title: 'CBSE: Complete chemistry revision. All chapters done.', detail: 'Chemistry full pass complete. Mock test (chemistry only) on Day 38.' },
+      { day: '40', title: 'Italian: first iTalki or self-recorded speaking session', detail: 'Record yourself speaking Italian for 2 minutes. Painful but essential feedback.' },
+      { day: '42', title: 'Full subject mock test: Physics. Error log updated.', detail: '3-hour timed paper. Real conditions. This tells you exactly where you are.' },
+    ]
+  },
+  7: {
+    title: 'Week 7+ — Consolidation (Days 43-50)',
+    milestones: [
+      { day: '44', title: 'SAT Final Practice Test. Target: 1450+', detail: 'Penultimate test. Identify any remaining gaps for final 6-day push.' },
+      { day: '46', title: 'Weak topic blitz across all CBSE subjects (2 days)', detail: 'Your error logs from all mock tests guide this. Targeted, surgical revision only.' },
+      { day: '48', title: "Italian: final self-assessment. What's solid, what needs 60 more days?", detail: 'Be honest. Plan continued Italian work post-50 days.' },
+      { day: '50', title: 'Day 50: Full System Audit. Write "Next 50 Days" plan.', detail: "You've built the machine. Now you optimize it. What comes next? Write it down tonight." },
+    ]
+  }
+};
+
+function showWeek(num) {
+  document.querySelectorAll('.week-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.week-tab')[num-1].classList.add('active');
+  const data = weekData[num];
+  const container = document.getElementById('weekContent');
+  container.innerHTML = `
+    <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:1rem">${data.title}</div>
+    ${data.milestones.map(m => `
+      <div class="milestone">
+        <div class="m-day">D${m.day}</div>
+        <div class="m-sep"></div>
+        <div class="m-content">
+          <h4>${m.title}</h4>
+          <p>${m.detail}</p>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+showWeek(1);
+
+// ═══════════════════════════════════════════════════════
+// RUNNING PLAN
+// ═══════════════════════════════════════════════════════
+const runningWeeks = [
+  { week: 1, total: '25-30 km', days: [
+    { d: 'Mon', dist: '4', type: 'EZ' }, { d: 'Tue', dist: '3', type: 'EZ' },
+    { d: 'Wed', dist: '5', type: 'EZ' }, { d: 'Thu', dist: 'REST', type: '' },
+    { d: 'Fri', dist: '4', type: 'EZ' }, { d: 'Sat', dist: '3', type: 'EZ' },
+    { d: 'Sun', dist: '7', type: 'LONG' }
+  ]},
+  { week: 2, total: '30-35 km', days: [
+    { d: 'Mon', dist: '4', type: 'EZ' }, { d: 'Tue', dist: '4', type: 'EZ' },
+    { d: 'Wed', dist: '6', type: 'EZ' }, { d: 'Thu', dist: 'REST', type: '' },
+    { d: 'Fri', dist: '5', type: 'EZ' }, { d: 'Sat', dist: '4', type: 'EZ' },
+    { d: 'Sun', dist: '8', type: 'LONG' }
+  ]},
+  { week: 3, total: '35-40 km', days: [
+    { d: 'Mon', dist: '5', type: 'EZ' }, { d: 'Tue', dist: '4', type: 'EZ' },
+    { d: 'Wed', dist: '6', type: 'TEMPO' }, { d: 'Thu', dist: 'REST', type: '' },
+    { d: 'Fri', dist: '5', type: 'EZ' }, { d: 'Sat', dist: '4', type: 'EZ' },
+    { d: 'Sun', dist: '10', type: 'LONG' }
+  ]},
+  { week: 4, total: '28 km (DELOAD)', days: [
+    { d: 'Mon', dist: '4', type: 'EZ' }, { d: 'Tue', dist: '3', type: 'EZ' },
+    { d: 'Wed', dist: '5', type: 'EZ' }, { d: 'Thu', dist: 'REST', type: '' },
+    { d: 'Fri', dist: '4', type: 'EZ' }, { d: 'Sat', dist: 'REST', type: '' },
+    { d: 'Sun', dist: '8', type: 'LONG' }
+  ]},
+  { week: 5, total: '40-45 km', days: [
+    { d: 'Mon', dist: '5', type: 'EZ' }, { d: 'Tue', dist: '4', type: 'EZ' },
+    { d: 'Wed', dist: '7', type: 'TEMPO' }, { d: 'Thu', dist: 'REST', type: '' },
+    { d: 'Fri', dist: '6', type: 'EZ' }, { d: 'Sat', dist: '5', type: 'EZ' },
+    { d: 'Sun', dist: '12', type: 'LONG' }
+  ]},
+  { week: 6, total: '45-50 km', days: [
+    { d: 'Mon', dist: '5', type: 'EZ' }, { d: 'Tue', dist: '5', type: 'INTERVALS' },
+    { d: 'Wed', dist: '7', type: 'TEMPO' }, { d: 'Thu', dist: 'REST', type: '' },
+    { d: 'Fri', dist: '6', type: 'EZ' }, { d: 'Sat', dist: '5', type: 'EZ' },
+    { d: 'Sun', dist: '14', type: 'LONG' }
+  ]},
+  { week: 7, total: '40 km (Taper)', days: [
+    { d: 'Mon', dist: '5', type: 'EZ' }, { d: 'Tue', dist: '4', type: 'EZ' },
+    { d: 'Wed', dist: '6', type: 'TEMPO' }, { d: 'Thu', dist: 'REST', type: '' },
+    { d: 'Fri', dist: '5', type: 'EZ' }, { d: 'Sat', dist: '4', type: 'EZ' },
+    { d: 'Sun', dist: '15', type: 'LONG' }
+  ]},
+];
+
+function buildRunningPlan() {
+  const container = document.getElementById('runningPlan');
+  const typeColors = { 'EZ': 'var(--accent)', 'TEMPO': '#facc15', 'LONG': 'var(--accent2)', 'INTERVALS': 'var(--accent3)', 'REST': 'var(--muted)' };
+  container.innerHTML = '<div class="sec-title" style="font-size:1.4rem;margin-bottom:0.3rem">50-DAY RUNNING <span class="hl">PROGRESSION</span></div><div class="sec-sub">WEEKLY MILEAGE PLAN — EASY · TEMPO · LONG RUN · REST</div>' +
+    runningWeeks.map(w => `
+      <div class="run-week">
+        <div class="run-week-header">
+          <h4>WEEK ${w.week}</h4>
+          <span>Total: ${w.total}</span>
+        </div>
+        <div class="run-days">
+          ${w.days.map(d => `
+            <div class="run-day">
+              <div class="day-name">${d.d}</div>
+              <div class="run-dist" style="color:${typeColors[d.type] || 'var(--muted)'}">
+                ${d.dist === 'REST' ? '' : d.dist + 'k'}
+                ${d.dist === 'REST' ? '<span class="run-dist rest">REST</span>' : ''}
+              </div>
+              <div class="run-type" style="color:${typeColors[d.type] || 'var(--muted)'}">${d.type}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+}
+buildRunningPlan();
+
+// ═══════════════════════════════════════════════════════
+// INIT — Restore all state on page load
+// ═══════════════════════════════════════════════════════
+function init() {
+  updateDayDisplay();
+  animateProgressBars();
+  restoreAllPersistChecks();
+  loadRunLog();
+}
+
+// Slight delay so DOM is fully ready
+setTimeout(init, 100);
+</script>
+</body>
+</html>
